@@ -34,6 +34,7 @@
             --ok-tinta: #0B6A56;
             --ok-fondo: #E8F8F2;
             --mal: #D63031;
+            --caso-fondo: #F3F5F7;
             --tip-fondo: #EEF6F7;
             --bulbo: #E8954F;
 
@@ -57,6 +58,7 @@
             --ok-tinta: #3DDCB0;
             --ok-fondo: rgba(15,138,111,.16);
             --mal: #F0716F;
+            --caso-fondo: #171B23;
             --tip-fondo: #172027;
             --bulbo: #F5B06A;
             --anillo: 0 0 0 1px rgba(255,255,255,.14);
@@ -120,7 +122,7 @@
         [data-theme="dark"] .accion .sol { display: block; }
 
         /* ── Encabezado del caso ── */
-        .cabeza { padding-top: 16px; }
+        .cabeza { padding-top: 24px; }
         .cabeza h1 { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
         .cabeza .sub { margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--tenue); }
 
@@ -131,10 +133,12 @@
         .op { border-bottom: 1px solid var(--linea); }
         .op-cab { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-align: left;
             transition: background-color .15s ease; }
-        .op-cab:active { background: var(--marca-suave); }
+        /* Al tocar: gris claro como las filas de iOS (systemGray5 / systemGray4 en oscuro) */
+        .op-cab:active { background: #E5E5EA; }
+        [data-theme="dark"] .op-cab:active { background: #3A3A3C; }
         @media (hover: hover) { .op-cab:hover { background: rgba(127,127,127,.06); } }
         .letra-op { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
-            border: 1.5px solid var(--linea-fuerte); font-size: 13px; font-weight: 700; color: var(--texto2); }
+            border: 1.5px solid var(--linea-fuerte); font-size: 13px; font-weight: 600; color: var(--texto2); }
         .nombre { flex: 1; font-size: var(--base); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
         .flecha { width: 20px; height: 20px; flex-shrink: 0; color: var(--tenue); transition: transform .2s var(--curva); }
         .op.abierta .flecha { transform: rotate(180deg); }
@@ -147,11 +151,25 @@
         .cuerpo li::marker { font-weight: 600; color: var(--texto); }
                 /* Incorrectas: aro rojo sin relleno, para distinguirlas de un vistazo (JP, 1-dic-2026) */
         .op:not(.ok) .letra-op { border-color: var(--mal); color: var(--mal); }
-        .op.ok .letra-op { background: var(--ok); border: 0; color: #fff; box-shadow: var(--luz-ok); }
+        .op.ok .letra-op { background: var(--ok); border: 0; color: #fff; }
         .op.ok .letra-op svg { width: 16px; height: 16px; }
         .op.ok .nombre, .op.ok .flecha { color: var(--ok-tinta); }
         .op.ok .etq { font-size: 13px; font-weight: 700; color: var(--ok-tinta); }
         .op.ok .cuerpo { color: var(--texto); }
+
+        /* ── Caso clínico: fila plegable arriba de las opciones ── */
+        /* Zona propia con fondo suave (JP, 1-dic-2026: «no distingue la zona de la viñeta»),
+           y aire antes de la primera opción */
+        .caso { margin: 20px -16px 0; background: var(--caso-fondo); }
+        .caso + .opciones { margin-top: 8px; border-top: 0; }
+        .caso-cuerpo { padding: 24px 16px; font-size: var(--base); line-height: 1.5; color: var(--texto); text-wrap: pretty; }
+        .caso-cuerpo p + p, .caso-cuerpo .labs + p { margin-top: 12px; }
+        .caso-cuerpo .labs { margin: 12px 0; font-variant-numeric: tabular-nums; }
+        .caso-cuerpo figure { margin: 16px 0 0; }
+        .caso-cuerpo .pregunta { margin-top: 20px; font-weight: 600; }
+        .caso-cuerpo figure img { width: 100%; height: auto; border-radius: 8px; cursor: zoom-in; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
+        .caso-cuerpo figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--tenue); }
+        .caso-cuerpo figcaption a { color: var(--marca-tinta); }
 
         /* ── Tip Acamédico ── */
         .tip { margin-top: 24px; }
@@ -771,7 +789,7 @@
 
             // ── BLOQUE DE REVISION (solo mientras el caso NO esta publicado) ──
             const vignetteImages = d.vignette_images || [];
-            if ((d.published === false || vignetteImages.length) && (d.vignette || (d.options || []).length)) {
+            if (d.published === false && (d.vignette || (d.options || []).length)) {
                 html += '<div class="revision">';
                 if (d.published === false) html += '<div class="revision-tag">Vista previa · solo tú ves esto</div>';
                 if (d.vignette) html += '<div class="revision-vineta">' + vinetaHtml(vignetteText(d)) + '</div>';
@@ -791,6 +809,21 @@
                     html += '</ul>';
                 }
                 html += '</div>';
+            } else if (d.vignette || vignetteImages.length) {
+                // ── CASO CLÍNICO: la viñeta siempre a la vista y la pregunta aparte, en negrita, como en la web
+                // (la web la detecta igual: desde el último «¿» del texto, si no está al comienzo) ──
+                const vTexto = String(vignetteText(d) || '');
+                const iPreg = vTexto.lastIndexOf('¿');
+                const relato = iPreg > 40 ? vTexto.slice(0, iPreg).trim() : vTexto;
+                const pregunta = iPreg > 40 ? vTexto.slice(iPreg).trim() : '';
+                html += '<section class="caso" id="caso" aria-label="Caso clínico"><div class="caso-cuerpo">';
+                if (relato) html += vinetaHtml(relato);
+                vignetteImages.forEach(a => {
+                    html += '<figure><img src="'+esc(a.url)+'" alt="'+esc(a.alt || 'Imagen clínica')+'" data-full="'+esc(a.url)+'">';
+                    html += '<figcaption>'+esc(a.credit)+' · <a href="'+esc(a.source)+'" target="_blank" rel="noopener">Fuente</a> · <a href="'+esc(a.license)+'" target="_blank" rel="noopener">'+esc(a.license_label)+'</a></figcaption></figure>';
+                });
+                if (pregunta) html += '<p class="pregunta">'+mdBold(esc(pregunta.replace(/\s+/g, ' ')))+'</p>';
+                html += '</div></section>';
             }
 
             // ── OPCIONES: la correcta primero y abierta, luego las incorrectas por letra ──
@@ -977,6 +1010,14 @@
                 }
             }
 
+            // ── Caso clínico: abre y cierra la viñeta (aparte del acordeón de opciones) ──
+            const casoCab = document.getElementById('casoCab');
+            if (casoCab) casoCab.addEventListener('click', () => {
+                haptic('light');
+                const abierto = document.getElementById('caso').classList.toggle('abierta');
+                casoCab.setAttribute('aria-expanded', abierto);
+            });
+
             // ── Opciones: acordeón tipo Gmail, una sola fila abierta a la vez ──
             const poner = (op, abrir) => { op.classList.toggle('abierta', abrir); op.firstElementChild.setAttribute('aria-expanded', abrir); };
             document.querySelectorAll('.op > .op-cab').forEach(b => {
@@ -1012,7 +1053,7 @@
             }
             function reset() { z = 1; tx = 0; ty = 0; aplicar(); }
 
-            document.querySelectorAll('.img-content img').forEach(img => {
+            document.querySelectorAll('.img-content img, .caso-cuerpo img').forEach(img => {
                 img.addEventListener('click', () => {
                     haptic('light');
                     srcUrl = img.getAttribute('data-full') || img.src;
