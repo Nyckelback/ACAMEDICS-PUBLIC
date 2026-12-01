@@ -34,7 +34,7 @@
             --ok-tinta: #0B6A56;
             --ok-fondo: #E8F8F2;
             --mal: #D63031;
-            --caso-fondo: #F3F5F7;
+            --caso-fondo: #EEF2F5;
             --tip-fondo: #EEF6F7;
             --bulbo: #E8954F;
 
@@ -69,12 +69,15 @@
         html, body {
             background: var(--fondo); color: var(--texto);
             font-family: var(--f); font-size: var(--base); line-height: 1.5;
-            overflow-x: hidden;
+            overflow-x: clip; /* «hidden» volvía al body contenedor de desplazamiento y anulaba la barra fija */
             -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
             -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
             -webkit-tap-highlight-color: transparent;
         }
         body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+        /* Telegram en el Mac reserva el ancho de la barra de desplazamiento y descuadra las franjas a todo el ancho */
+        html, body { scrollbar-width: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
         button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
         svg { display: block; }
         [hidden] { display: none !important; }
@@ -143,7 +146,7 @@
         .flecha { width: 20px; height: 20px; flex-shrink: 0; color: var(--tenue); transition: transform .2s var(--curva); }
         .op.abierta .flecha { transform: rotate(180deg); }
         /* El texto empieza donde empieza el nombre de la opción (JP, 1-dic-2026): 16 + letra 26 + 12 = 54 px */
-        .cuerpo { display: none; padding: 0 16px 20px 54px; font-size: var(--base); line-height: 1.5; color: var(--texto2); text-wrap: pretty; }
+        .cuerpo { display: none; padding: 0 16px 20px 54px; font-size: var(--base); line-height: 1.5; color: var(--texto); text-wrap: pretty; }
         .op.abierta .cuerpo { display: block; }
         .cuerpo p + p, .cuerpo ol + p, .cuerpo ul + p, .cuerpo p + ol, .cuerpo p + ul { margin-top: 12px; }
         .cuerpo ol, .cuerpo ul { padding-left: 20px; }
@@ -160,7 +163,7 @@
         /* ── Caso clínico: fila plegable arriba de las opciones ── */
         /* Zona propia con fondo suave (JP, 1-dic-2026: «no distingue la zona de la viñeta»),
            y aire antes de la primera opción */
-        .caso { margin: 20px -16px 0; background: var(--caso-fondo); }
+        .caso { margin: 20px -16px 0; background: var(--caso-fondo); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
         .caso + .opciones { margin-top: 8px; border-top: 0; }
         .caso-cuerpo { padding: 24px 16px; font-size: var(--base); line-height: 1.5; color: var(--texto); text-wrap: pretty; }
         .caso-cuerpo p + p, .caso-cuerpo .labs + p { margin-top: 12px; }
@@ -172,11 +175,11 @@
         .caso-cuerpo figcaption a { color: var(--marca-tinta); }
 
         /* ── Tip Acamédico ── */
-        .tip { margin-top: 24px; }
+        .tip { margin: 0 -16px; padding: 24px 16px; background: var(--tip-fondo); border-bottom: 1px solid var(--linea); }  /* arriba la cierra la línea de la última opción */
         .tip-cab { display: flex; align-items: center; gap: 8px; font-size: var(--base); font-weight: 700; }
         .tip-cab svg { width: 22px; height: 22px; color: var(--bulbo); }
         .tip-cab span { color: var(--marca-tinta); }
-        .tip-texto { margin-top: 8px; padding-left: 30px; font-size: var(--base); line-height: 1.5; color: var(--texto2); text-wrap: pretty; }
+        .tip-texto { margin-top: 8px; padding-left: 30px; font-size: var(--base); line-height: 1.5; color: var(--texto); text-wrap: pretty; }
 
         /* ── Recurso adicional (imágenes) ── */
         .img-accordion { margin: 24px -16px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
@@ -231,9 +234,8 @@
         .rop-marca { flex-shrink: 0; font-size: 13px; font-weight: 700; }
 
         /* ── Pie ── */
-        .footer { margin-top: 32px; padding: 20px 16px 8px; border-top: 1px solid var(--linea); text-align: center; }
-        .motivation-text { font-size: 13px; font-style: italic; line-height: 1.5; color: var(--tenue);
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .footer { margin-top: 8px; padding: 20px 16px 8px; text-align: center; }  /* ya lo separa la línea de arriba: sin línea doble */
+        .motivation-text { font-size: 13px; font-style: italic; line-height: 1.5; color: var(--tenue); text-wrap: balance; }
         .footer-logo { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 16px; }
         .pie-birrete { width: 16px; height: 16px; }
         .pie-birrete svg { width: 100%; height: 100%; }
@@ -289,7 +291,7 @@
         // ─── Theme: sun/moon toggle (starts from system preference) ───
         const themeMql = window.matchMedia('(prefers-color-scheme: dark)');
         let savedTheme = null;
-        try { savedTheme = localStorage.getItem('acamedics-theme'); } catch(e) {}
+        try { savedTheme = localStorage.getItem('acamedics-tema-2'); } catch(e) {}
 
         function applyTheme(theme) {
             if (theme === 'dark') {
@@ -300,11 +302,8 @@
         }
         function getEffective() {
             if (savedTheme) return savedTheme;
-            return themeMql.matches ? 'dark' : 'light';
+            return 'dark';
         }
-        themeMql.addEventListener('change', () => {
-            if (!savedTheme) applyTheme(themeMql.matches ? 'dark' : 'light');
-        });
         applyTheme(getEffective());
 
         let tg = null;
@@ -812,7 +811,8 @@
             } else if (d.vignette || vignetteImages.length) {
                 // ── CASO CLÍNICO: la viñeta siempre a la vista y la pregunta aparte, en negrita, como en la web
                 // (la web la detecta igual: desde el último «¿» del texto, si no está al comienzo) ──
-                const vTexto = String(vignetteText(d) || '');
+                // El rótulo «Caso clínico:» que traen algunos textos se quita, como en la web (limpiarVineta)
+                const vTexto = String(vignetteText(d) || '').trim().replace(/^caso\s+cl[ií]nico\b[:.\s-]*/i, '');
                 const iPreg = vTexto.lastIndexOf('¿');
                 const relato = iPreg > 40 ? vTexto.slice(0, iPreg).trim() : vTexto;
                 const pregunta = iPreg > 40 ? vTexto.slice(iPreg).trim() : '';
@@ -958,9 +958,9 @@
             html += '<a href="https://instagram.com/acamedics.co" target="_blank" rel="noopener" class="footer-link">';
             html += '<svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg>';
             html += '@acamedics.co</a>';
-            html += '<a href="#" class="footer-link" id="tgScrollTop">';
+            html += '<a href="https://t.me/acamedics" target="_blank" rel="noopener" class="footer-link" id="tgScrollTop">';
             html += '<svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M228.88,26.19a9,9,0,0,0-9.16-1.57L17.06,103.93a14.22,14.22,0,0,0,2.43,27.21L72,141.45V200a15.92,15.92,0,0,0,10,14.83,15.91,15.91,0,0,0,17.51-3.73l25.32-26.26L165,220a15.88,15.88,0,0,0,10.51,4,16.3,16.3,0,0,0,5-.79,15.85,15.85,0,0,0,10.67-11.63L231.77,35A9,9,0,0,0,228.88,26.19Zm-61.14,36L78.15,126.35l-49.6-9.73ZM88,200V152.52l24.79,21.74Zm87.53,8L92.85,135.5l119-85.29Z"/></svg>';
-            html += '@acamedics_co</a>';
+            html += '@acamedics</a>';
             html += '</div>';
             // Copyright
             html += '<div class="footer-copy">&copy; '+new Date().getFullYear()+' ACAMEDICS. Todos los derechos reservados.</div>';
@@ -1020,12 +1020,41 @@
 
             // ── Opciones: acordeón tipo Gmail, una sola fila abierta a la vez ──
             const poner = (op, abrir) => { op.classList.toggle('abierta', abrir); op.firstElementChild.setAttribute('aria-expanded', abrir); };
+            // Holgura al final de la página: solo existe mientras hace falta y se encoge al subir, sin saltos.
+            const holgura = document.createElement('div');
+            holgura.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(holgura);
+            let guiando = 0;   // mientras la página se desplaza sola hacia la fila, la holgura no se toca
+            window.addEventListener('scroll', () => {
+                const h = holgura.offsetHeight;
+                if (!h || Date.now() < guiando) return;
+                const sobra = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);  // lo que queda bajo la pantalla
+                if (sobra > 0) holgura.style.height = Math.max(0, h - sobra) + 'px';
+            }, { passive: true });
             document.querySelectorAll('.op > .op-cab').forEach(b => {
                 b.addEventListener('click', () => {
                     if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); else haptic('light');
                     const op = b.parentElement, abrir = !op.classList.contains('abierta');
+                    // La fila tocada no salta cuando se cierra otra que estaba arriba, y al abrirse sube
+                    // siempre al mismo lugar: justo debajo de la barra superior.
+                    const antes = b.getBoundingClientRect().top;
                     document.querySelectorAll('.op.abierta').forEach(o => { if (o !== op) poner(o, false); });
                     poner(op, abrir);
+                    const enDoc = b.getBoundingClientRect().top + window.scrollY;   // posición real, sin el recorte del navegador
+                    const barra = document.querySelector('.barra');
+                    const tope = (barra ? barra.getBoundingClientRect().bottom : 0) - 1;  // la línea de la fila queda bajo la de la barra: una sola línea
+                    const quieta = enDoc - antes;                                    // donde la fila no se mueve
+                    const destino = abrir ? enDoc - tope : quieta;
+                    // Al final de la página no hay contenido debajo: se deja, después del pie, el espacio justo para llegar.
+                    const previo = holgura.offsetHeight;
+                    const maxSin = document.documentElement.scrollHeight - previo - window.innerHeight;
+                    holgura.style.height = Math.max(0, quieta - maxSin, destino - maxSin) + 'px';
+                    guiando = Date.now() + 900;
+                    window.scrollTo({ top: quieta, behavior: 'auto' });
+                    if (abrir) {
+                        const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        window.scrollTo({ top: destino, behavior: suave ? 'smooth' : 'auto' });
+                    }
                 });
             });
 
@@ -1183,7 +1212,7 @@
 
             // Telegram link: scroll to top
             const tgLink = document.getElementById('tgScrollTop');
-            if (tgLink) tgLink.addEventListener('click', e => { e.preventDefault(); haptic('light'); window.scrollTo({top: 0, behavior: 'smooth'}); });
+            if (tgLink) tgLink.addEventListener('click', e => { haptic('light'); if (tg && tg.openTelegramLink) { e.preventDefault(); tg.openTelegramLink('https://t.me/acamedics'); } });
 
             // Tamaño de letra: 17 → 18 → 19 → 16
             const tamanos = [17, 18, 19, 16];
@@ -1202,7 +1231,7 @@
                 e.stopPropagation();
                 haptic('medium');
                 savedTheme = getEffective() === 'dark' ? 'light' : 'dark';
-                try { localStorage.setItem('acamedics-theme', savedTheme); } catch(ex) {}
+                try { localStorage.setItem('acamedics-tema-2', savedTheme); } catch(ex) {}
                 applyTheme(savedTheme);
             });
         }
