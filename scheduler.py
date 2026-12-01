@@ -163,12 +163,15 @@ async def _publish_single(post: dict):
         await _notify_admin_failure(entry_id, "Caso no encontrado en la DB")
         return
 
-    # Skip if case was already published manually
-    if case_data.get("published"):
-        logger.info(f"Skipping {entry_id}: case {case_id} already published manually")
+    # Skip only if the case already went out to the Telegram channel.
+    # «published» is shared with the web/Mini App and no longer means «sent to Telegram»
+    # (16-nov-2026: 715 cases were marked published for the web and the queue skipped them).
+    # Only this bot writes telegram_message_id, and only after the poll was sent.
+    if case_data.get("telegram_message_id"):
+        logger.info(f"Skipping {entry_id}: case {case_id} already sent to Telegram")
         _supabase.service_client.table("scheduled_posts").update({
             "status": "done",
-            "error_message": "Already published manually",
+            "error_message": "Already sent to Telegram",
         }).eq("id", entry_id).execute()
         return
 
