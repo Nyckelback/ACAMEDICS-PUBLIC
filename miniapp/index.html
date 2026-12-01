@@ -110,7 +110,7 @@
         [data-theme="dark"] .birrete .brr-4 { fill: #2AA3AC; }
         [data-theme="dark"] .birrete .brr-2 { fill: #1F7C85; }
         [data-theme="dark"] .birrete .brr-3 { fill: #1A6B72; }
-        .quien { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+        .quien { width: 30px; height: 30px; margin: 0 8px 0 4px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
             display: flex; align-items: center; justify-content: center; background: var(--marca-suave); }
         .quien img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .quien-ini { font-size: 12px; font-weight: 700; color: var(--marca-tinta); }
@@ -766,15 +766,16 @@
             const phrase = getPhrase();
             let html = '';
 
-            // ── BARRA SUPERIOR: logo real de ACAMEDICS, foto de quien lee, letra y tema ──
+            // ── BARRA SUPERIOR: logo real de ACAMEDICS, letra, tema y, en la esquina, la foto de quien lee ──
             html += '<header class="barra">';
             html += '<div class="marca"><span class="birrete">'+BIRRETE+'</span>ACAMEDICS</div>';
-            html += '<span class="quien" id="lector" hidden><img id="avatar" alt="" hidden><span class="quien-ini" id="inicial"></span></span>';
             html += '<button class="accion letra" id="fontCycle" aria-label="Tamaño de letra">Aa</button>';
             html += '<button class="accion" id="themeToggle" aria-label="Modo día o noche">'
                  +    '<svg class="luna" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="'+ICO.luna+'"/></svg>'
                  +    '<svg class="sol" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="'+ICO.sol+'"/></svg>'
                  +  '</button>';
+            // La foto de quien lee va en la esquina, como el perfil en las apps de Apple
+            html += '<span class="quien" id="lector" hidden><img id="avatar" alt="" hidden><span class="quien-ini" id="inicial"></span></span>';
             html += '</header>';
             html += '<main class="hoja">';
 
