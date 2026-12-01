@@ -5,860 +5,255 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
     <title>ACAMEDICS — Justificación</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        @font-face { font-family: 'Neue Kabel'; src: local('Neue Kabel'), local('ITC Kabel'); }
+        /* ═══ Mini App ACAMEDICS · hoja de estilos reescrita (1-dic-2026) ═══
+           Una sola capa, sin !important ni parches. Pantalla aprobada por JP:
+           barra superior, opciones A–D en filas (la correcta primero y abierta,
+           acordeón de una sola fila abierta), Tip con el bombillo de la web.
+           Letra: la del sistema, San Francisco en iPhone (JP, 1-dic-2026).
+           Bordes: sombra-anillo y luz de botón con los valores de la web
+           (ThemeContext.sombraAnillo, src/lib/luzBoton.ts). Escala de 4 px. */
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             color-scheme: light dark;
-            --primary: #18828C;
-            --primary-dark: #126A72;
-            --primary-glow: rgba(24,130,140,0.10);
-            --primary-subtle: rgba(24,130,140,0.04);
-            --accent: #C84677;
-            --accent-subtle: rgba(200,70,119,0.06);
+            --f: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+            --base: 17px;
 
-            --navy: #0F172A;
-            --navy-soft: #1E293B;
-            --slate: #334155;
-            --text: #1A1A2E;
-            --text-body: #333333;
-            --text-muted: #94A3B8;
-            --border: #E2E8F0;
-            --bg: #FFFFFF;
+            --fondo: #FFFFFF;
+            --texto: #1A1C1C;
+            --texto2: #3D4548;
+            --tenue: #5C6E76;
+            --linea: #DDE3E8;
+            --linea-fuerte: #B4BEC6;
+            --marca: #18828C;
+            --marca-tinta: #146D75;
+            --marca-suave: rgba(24,130,140,0.10);
+            --ok: #0F8A6F;
+            --ok-tinta: #0B6A56;
+            --ok-fondo: #E8F8F2;
+            --mal: #D63031;
+            --tip-fondo: #EEF6F7;
+            --bulbo: #E8954F;
 
-            --font-title: 'Neue Kabel', 'Josefin Sans', 'Helvetica Neue', sans-serif;
-            --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-size-base: 16px;
+            --anillo: 0 0 0 1px rgba(16,24,32,.08), 0 1px 2px -1px rgba(16,24,32,.08), 0 2px 4px 0 rgba(16,24,32,.05);
+            --anillo-h: 0 0 0 1px rgba(16,24,32,.10), 0 1px 2px -1px rgba(16,24,32,.10), 0 2px 4px 0 rgba(16,24,32,.06);
+            --anillo-ok: 0 0 0 1px rgba(15,138,111,.55), 0 1px 2px -1px rgba(16,24,32,.08), 0 2px 4px 0 rgba(16,24,32,.05);
+            --luz-ok: inset 0 1px rgba(255,255,255,.22), inset 0 -1px rgba(0,0,0,.12), 0 0 0 1px #0C6E59, 0 1px 2px rgba(0,0,0,.2);
+            --curva: cubic-bezier(.23,1,.32,1);
         }
-
-        /* ═══════════════════════════════════════════
-           DARK THEME
-        ═══════════════════════════════════════════ */
         [data-theme="dark"] {
-            --bg: #161616;
-            --navy: #FFFFFF;
-            --navy-soft: #FFFFFF;
-            --slate: #E0E0E0;
-            --text: #FFFFFF;
-            --text-body: #ECECEC;
-            --text-muted: #8A8A8A;
-            --border: #2A2A2A;
-
-            --primary: #20A4B0;
-            --primary-dark: #18828C;
-            --primary-glow: rgba(32,164,176,0.18);
-            --primary-subtle: rgba(32,164,176,0.08);
-            --accent: #E05A8D;
-            --accent-subtle: rgba(224,90,141,0.10);
+            --fondo: #0F1117;
+            --texto: #E8EAED;
+            --texto2: #C3C8CE;
+            --tenue: #9097A0;
+            --linea: #2E3240;
+            --linea-fuerte: #4A5060;
+            --marca: #4FB3BC;
+            --marca-tinta: #7FCDD4;
+            --marca-suave: rgba(79,179,188,0.14);
+            --ok: #2FB892;
+            --ok-tinta: #3DDCB0;
+            --ok-fondo: rgba(15,138,111,.16);
+            --mal: #F0716F;
+            --tip-fondo: #172027;
+            --bulbo: #F5B06A;
+            --anillo: 0 0 0 1px rgba(255,255,255,.14);
+            --anillo-h: 0 0 0 1px rgba(255,255,255,.19);
+            --anillo-ok: 0 0 0 1px rgba(47,184,146,.6);
         }
-        /* answer-section uses CSS vars, auto-adapts to dark mode */
-        [data-theme="dark"] .tip-section { background: rgba(32,164,176,0.06); }
-        [data-theme="dark"] .tip-text { border-left-color: var(--primary); }
-        [data-theme="dark"] .bib-item { border-bottom-color: rgba(255,255,255,0.06); }
-        [data-theme="dark"] .footer { border-top-color: var(--border); }
-        .header-logo-text {
-            font-family: var(--font-title);
-            font-size: 14px; font-weight: 400;
-            color: var(--navy);
-            letter-spacing: -0.3px;
-            margin-top: 2px;
-        }
-        /* Logo ACAMEDICS: se aclaran los tonos en modo noche para que no se pierda */
-        [data-theme="dark"] .header-birrete .brr-1 { fill: #3FD3DB; }
-        [data-theme="dark"] .header-birrete .brr-4 { fill: #2AA3AC; }
-        [data-theme="dark"] .header-birrete .brr-2 { fill: #1F7C85; }
-        [data-theme="dark"] .header-birrete .brr-3 { fill: #1A6B72; }
-        [data-theme="dark"] .scroll-top { box-shadow: 0 2px 14px rgba(0,0,0,0.5); }
-        [data-theme="dark"] .img-toggle-count { background: var(--border); color: var(--slate); }
-        [data-theme="dark"] .motivation-text { color: #BDBDBD; }
-        [data-theme="dark"] .footer-logo-text { color: #BDBDBD; opacity: 0.6; }
-        [data-theme="dark"] .footer-link { color: #BDBDBD; }
-        [data-theme="dark"] .footer-copy { color: #BDBDBD; opacity: 0.5; }
-        [data-theme="dark"] .divider--primary { background: var(--border); }
-        [data-theme="dark"] .bottom-bar { background: linear-gradient(90deg, #333, var(--primary), var(--accent)); }
-        [data-theme="dark"] .lightbox { background: rgba(0,0,0,0.96); }
 
         html, body {
-            background: var(--bg) !important; color: var(--text) !important;
-            font-family: var(--font-body); font-size: var(--font-size-base);
-            line-height: 1.6; overflow-x: hidden;
+            background: var(--fondo); color: var(--texto);
+            font-family: var(--f); font-size: var(--base); line-height: 1.5;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
             -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
             -webkit-tap-highlight-color: transparent;
         }
+        body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+        button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+        svg { display: block; }
+        [hidden] { display: none !important; }
+        b, strong { font-weight: 700; color: var(--texto); }
 
-        /* 16px es el margen lateral estandar en movil (iOS HIG y Material) */
-        .app { max-width: 640px; margin: 0 auto; padding: 0 16px 12px; }
+        .app { max-width: 640px; margin: 0 auto; }
+        .hoja { padding: 0 16px; }
 
-        /* ═══════════════════════════════════════════
-           LOADING & ERROR
-        ═══════════════════════════════════════════ */
-        .loading-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; gap: 16px; }
-        .spinner { width: 40px; height: 40px; border: 3px solid var(--primary); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .loading-text { font-size: 14px; color: var(--text-muted); text-align: center; }
-        .error-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; gap: 16px; padding: 20px; }
-        .error-icon { font-size: 40px; }
-        .error-text { font-size: 14px; color: var(--text-muted); text-align: center; }
-        .retry-btn { background: var(--primary); color: #fff; border: none; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        /* ── Carga y error ── */
+        .loading-container, .error-container {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 80vh; gap: 16px; padding: 20px;
+        }
+        .spinner { width: 32px; height: 32px; border: 3px solid var(--marca); border-top-color: transparent; border-radius: 50%; animation: girar 1s linear infinite; }
+        @keyframes girar { to { transform: rotate(360deg); } }
+        .loading-text, .error-text { font-size: 15px; color: var(--tenue); text-align: center; }
+        .retry-btn { min-height: 44px; padding: 0 20px; border-radius: 8px; background: var(--marca); color: #fff; font-size: 15px; font-weight: 600; }
 
-        /* ═══════════════════════════════════════════
-           HEADER
-        ═══════════════════════════════════════════ */
-        .header {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 18px 0 14px;
-        }
-        .header-left { display: flex; align-items: center; gap: 6px; }
-        .header-birrete { width: 24px; height: 24px; flex-shrink: 0; }
-        .header-birrete svg { width: 100%; height: 100%; display: block; }
-        .header-logo { height: 17px; width: auto; display: block; }
-        .header-divider { width: 1px; height: 14px; background: var(--border); }
-        .header-case {
-            font-family: var(--font-title);
-            font-size: 11px; font-weight: 600;
-            color: var(--primary); text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-top: 2px;
-        }
-
-        /* ═══════════════════════════════════════════
-           DIVIDER
-        ═══════════════════════════════════════════ */
-        .divider { height: 1px; background: var(--border); }
-        /* Cierre del header: una linea fina de borde a borde, como en cualquier
-           barra de app. Antes era un degradado teal que se desvanecia: llamaba la
-           atencion sin separar nada y se leia como adorno. */
-        .divider--primary {
-            height: 1px;
-            margin: 0 -16px;
-            background: var(--border);
-        }
-
-        /* ═══════════════════════════════════════════
-           HERO SECTION — title + answer
-        ═══════════════════════════════════════════ */
-        .hero { padding: 24px 0 28px; }
-
-        /* la etiqueta va pegada a lo que etiqueta, no flotando lejos */
-        .eyebrow-row {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 12px; margin-bottom: 12px;
-        }
-        .eyebrow-row .hero-title { margin-bottom: 0; }
-
-        .ctrl-btns { display: flex; gap: 6px; flex-shrink: 0; }
-        button, .font-btn, .theme-btn { touch-action: manipulation; }
-        .font-btn, .theme-btn {
-            border: 1.5px solid var(--border); background: var(--bg);
-            font-family: var(--font-title); font-size: 13px; font-weight: 500;
-            color: var(--text-muted); cursor: pointer;
-            width: 32px; height: 32px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.2s; flex-shrink: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .font-btn:active, .font-btn.active,
-        .theme-btn:active, .theme-btn.active {
-            border-color: var(--primary); color: var(--primary);
-        }
-        .theme-btn svg { width: 16px; height: 16px; }
-        .theme-btn .icon-sun,
-        .theme-btn .icon-moon { display: none; }
-        .theme-btn .icon-moon { display: block; }
-        [data-theme="dark"] .theme-btn .icon-moon { display: none; }
-        [data-theme="dark"] .theme-btn .icon-sun { display: block; }
-
-        /* Etiqueta de seccion, con el mismo estilo que "RESPUESTA CORRECTA":
-           antes era un titulo de 20px que competia con el diagnostico. */
-        .hero-title {
-            font-family: var(--font-title);
-            font-size: 11px; font-weight: 600;
-            color: var(--text-muted);
-            line-height: 1.4;
-            letter-spacing: 1.2px;
-            margin-bottom: 0;
-            text-transform: uppercase;
-        }
-        .hero-title br { display: none; }
-
-        /* Answer callout */
-        /* Chips de especialidad / sistema, al estilo de las apps de casos clinicos */
-        .chips {
-            display: flex; flex-wrap: wrap; gap: 7px;
-            padding: 16px 0 0;
-        }
-        .chip {
-            font-family: var(--font-title);
-            font-size: 10px; font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase; letter-spacing: 0.9px;
-            padding: 5px 11px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        .chip:first-child { color: var(--primary); border-color: var(--primary); }
-
-        /* ── Bloque de revision: solo aparece si published=false ──
-           Es andamiaje de trabajo, no parte del diseno publicado: por eso va
-           en un tono distinto y con su etiqueta, para no confundirlo con el caso. */
-        .revision {
-            margin: 18px -12px 0;
-            padding: 16px 20px 18px;
-            background: rgba(127,127,127,0.07);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-        .revision-tag {
-            font-family: var(--font-title);
-            font-size: 10px; font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase; letter-spacing: 1.2px;
-            margin-bottom: 12px;
-        }
-        .revision-vineta {
-            font-family: var(--font-body);
-            font-size: calc(var(--font-size-base) - 2px);
-            color: var(--text-body);
-            line-height: 1.55;
-        }
-        .revision-vineta p { margin-bottom: 10px; }
-        .revision-vineta p:last-child { margin-bottom: 0; }
-        /* Laboratorios de la viñeta en tabla (Parámetro | Resultado). Misma regla que
-           ACAMEDICS-LAB/code/labs_tabla.py y la web (labsTabla.ts). */
-        /* Como los bancos de referencia: dos columnas sin líneas, renglones a la altura del texto,
-           títulos de grupo en su renglón y parámetros sangrados; si es largo, dos tablas lado a lado. */
-        .labs { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 8px; margin: 2px 0 12px; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, monospace; font-size: 0.88em; line-height: 1.4; }
-        .lab-tabla { display: grid; grid-template-columns: max-content max-content; column-gap: 16px; row-gap: 0; align-content: start; }
-        .labs .lab-g { padding-left: 12px; }
-        .labs .lab-v { font-variant-numeric: tabular-nums; }
-        .labs .lab-t { grid-column: 1 / -1; font-weight: 700; padding-top: 5px; }
-        .labs .lab-t:first-child { padding-top: 0; }
-        .revision-ops { list-style: none; margin: 14px 0 0; padding: 0; }
-        .revision-ops li {
-            display: flex; align-items: flex-start; gap: 9px;
-            padding: 7px 9px;
-            border-radius: 7px;
-            font-family: var(--font-body);
-            font-size: calc(var(--font-size-base) - 2px);
-            color: var(--text-body);
-            line-height: 1.45;
-        }
-        .revision-ops li.ok {
-            background: var(--primary-subtle);
-            color: var(--navy);
-        }
-        .rop-letra {
-            font-family: var(--font-title);
-            font-weight: 700; color: var(--text-muted);
-            min-width: 14px; flex-shrink: 0;
-        }
-        .revision-ops li.ok .rop-letra { color: var(--primary); }
-        .rop-texto { flex: 1; }
-        .rop-marca {
-            font-family: var(--font-title);
-            font-size: 9px; font-weight: 700;
-            color: var(--primary);
-            text-transform: uppercase; letter-spacing: 1px;
-            padding-top: 3px; flex-shrink: 0;
-        }
-
-        /* La respuesta como en las apps de casos clinicos: etiqueta pequena
-           arriba y el diagnostico grande como protagonista. */
-        .answer-section {
-            background: var(--primary-subtle);
-            padding: 18px 20px 20px;
-            margin: 0 -16px;
-        }
-        .answer-label {
-            display: flex; align-items: center; gap: 6px;
-            font-family: var(--font-title);
-            font-size: 11px; font-weight: 600;
-            color: var(--text-muted);
-            text-transform: uppercase; letter-spacing: 1.2px;
-            margin-bottom: 8px;
-        }
-        .answer-check { width: 15px; height: 15px; color: var(--primary); flex-shrink: 0; }
-        .answer-text {
-            font-family: var(--font-title);
-            font-size: 22px; font-weight: 600;
-            color: var(--primary);
-            line-height: 1.25;
-            letter-spacing: -0.01em;
-        }
-
-        /* Iconos Phosphor: van rellenos, no con trazo */
-        .font-btn svg, .theme-btn svg, .img-chevron, .bib-chevron,
-        .img-toggle-icon svg, .scroll-top svg, .lb-btn svg, .footer-link svg {
-            fill: currentColor; stroke: none;
-        }
-        .font-btn svg { width: 17px; height: 17px; }
-
-        /* ═══════════════════════════════════════════
-           JUSTIFICATION
-        ═══════════════════════════════════════════ */
-        .justification-section { padding: 20px 0 24px; }
-
-        .justification {
-            font-family: var(--font-body);
-            font-size: calc(var(--font-size-base) - 2px);
-            color: var(--text-body);
-            line-height: 1.6;
-            text-align: left;
-            transition: font-size 0.2s ease;
-        }
-        /* Todos los parrafos comparten la misma sangria para que el texto quede
-           alineado: el primero (con drop cap) y los de vineta empiezan igual. */
-        .justification p {
-            /* El espacio entre parrafos debe superar la altura de linea,
-               si no, los parrafos se funden y el bloque se ve apretado. */
-            margin-bottom: 26px;
-            position: relative;
-        }
-        .justification p:last-child { margin-bottom: 0; }
-        .justification b { font-weight: 700; }
-
-        /* La vineta marca UNICAMENTE los descartes (una opcion incorrecta cada uno).
-           Los parrafos de la correcta van sin vineta, sean 1, 2 o 3. */
-        .justification p.descarte { padding-left: 18px; }
-        .justification p.descarte::before {
-            content: "";
-            position: absolute;
-            left: 2px;
-            top: 0.66em;
-            width: 5px; height: 5px;
-            border-radius: 1px;
-            background: var(--primary);
-        }
-
-        /* Separador entre la explicacion de la correcta y los descartes:
-           una linea corta y centrada, sin texto. */
-        .just-sep {
-            margin: 28px auto 24px;
-            width: 44%;
-            height: 1px;
-            background: var(--border);
-        }
-        .just-sep span { display: none; }
-
-        /* Drop cap */
-        .justification p:first-child::first-letter {
-            font-family: var(--font-title);
-            font-size: 3em;
-            color: var(--accent);
-            font-weight: 700;
-            float: left;
-            line-height: 0.8;
-            margin-right: 8px;
-            margin-top: 5px;
-        }
-
-        /* ═══════════════════════════════════════════
-           TIP SECTION
-        ═══════════════════════════════════════════ */
-        .tip-section {
-            padding: 0;
-            background: var(--primary-subtle);
-            margin: 0 -16px;
-        }
-        .tip-accent-bar {
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-        }
-        .tip-inner { padding: 24px 20px 24px; }
-        .tip-header {
-            display: flex; align-items: center; gap: 10px;
-            margin-bottom: 16px;
-        }
-        .tip-icon {
-            width: 30px; height: 30px;
-            border-radius: 8px;
-            background: var(--primary-glow);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 15px;
-        }
-        .tip-label {
-            font-family: var(--font-title);
-            font-size: 14px; font-weight: 700;
-            color: var(--navy);
-            letter-spacing: 0.3px;
-        }
-        .tip-label-accent { color: var(--primary); }
-        .tip-text {
-            font-family: var(--font-body);
-            font-size: var(--font-size-base);
-            color: var(--text-body);
-            line-height: 1.32;
-            padding-left: 16px;
-            border-left: 3px solid var(--primary);
-            text-align: left;
-        }
-
-        /* ═══════════════════════════════════════════
-           IMAGES ACCORDION
-        ═══════════════════════════════════════════ */
-        .img-accordion { margin: 24px 0 0; }
-        .img-toggle {
-            width: 100%; background: none; border: none;
-            padding: 0 0 16px;
-            display: flex; align-items: center; justify-content: space-between;
-            cursor: pointer;
-        }
-        .img-toggle-left { display: flex; align-items: center; gap: 10px; }
-        .img-toggle-icon {
-            width: 26px; height: 26px;
-            border-radius: 7px; background: var(--primary-glow);
-            display: flex; align-items: center; justify-content: center;
-        }
-        .img-toggle-icon svg { width: 14px; height: 14px; color: var(--primary); }
-        .img-toggle-text {
-            font-family: var(--font-title);
-            font-size: 12px; font-weight: 600;
-            color: var(--slate);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .img-toggle-count {
-            font-family: var(--font-body);
-            font-size: 11px; color: var(--text-muted);
-            background: var(--border); padding: 2px 8px; border-radius: 10px;
-        }
-        .img-chevron {
-            width: 18px; height: 18px;
-            color: var(--text-muted);
-            transition: transform 0.3s;
-        }
-        .img-accordion.open .img-chevron { transform: rotate(180deg); }
-        .img-content {
-            max-height: 0; overflow: hidden;
-            transition: max-height 0.4s ease;
-        }
-        .img-accordion.open .img-content { max-height: 3000px; }
-        .img-content img {
-            width: 100%; border-radius: 10px;
-            margin-bottom: 12px; cursor: pointer;
-            -webkit-user-drag: none;
-            transition: transform 0.2s;
-        }
-        .img-content img:active { transform: scale(0.98); }
-
-        /* Lightbox */
-        .lightbox {
-            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.92); z-index: 1000;
-            align-items: center; justify-content: center; flex-direction: column;
-            overflow: hidden; touch-action: none;
-        }
-        .lightbox.active { display: flex; }
-        .lightbox img {
-            max-width: 100%; max-height: 100%;
-            object-fit: contain;
-            transform-origin: center center;
-            will-change: transform;
-            -webkit-user-drag: none;
-            transition: transform 0.18s ease-out;
-        }
-        .lightbox.dragging img { transition: none; }
-        /* Botonera superior del visor */
-        .lb-bar {
-            position: absolute; top: 0; left: 0; right: 0;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 14px 16px; gap: 10px; z-index: 2;
-            background: linear-gradient(180deg, rgba(0,0,0,0.55), transparent);
-        }
-        .lb-btn {
-            width: 40px; height: 40px; border-radius: 50%;
-            background: rgba(255,255,255,0.16); border: none;
-            color: #fff; cursor: pointer; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-        }
-        .lb-btn:active { background: rgba(255,255,255,0.3); }
-        .lb-btn svg { width: 20px; height: 20px; }
-        .lb-right { display: flex; gap: 10px; }
-        .lb-zoom {
-            font-family: var(--font-body); font-size: 12px; font-weight: 600;
-            color: rgba(255,255,255,0.85); min-width: 46px; text-align: center;
-        }
-        .lightbox-hint {
-            position: absolute; bottom: 22px; left: 0; right: 0; text-align: center;
-            color: rgba(255,255,255,0.55); font-size: 12px; z-index: 2;
-            font-family: var(--font-body); pointer-events: none;
-            transition: opacity 0.25s;
-        }
-        .lightbox.zoomed .lightbox-hint { opacity: 0; }
-
-        /* ═══════════════════════════════════════════
-           BIBLIOGRAPHY
-        ═══════════════════════════════════════════ */
-        .bib-section { padding: 24px 0 0; }
-        .bib-toggle {
-            width: 100%; background: none; border: none;
-            padding: 0 0 16px;
-            display: flex; align-items: center; justify-content: space-between;
-            cursor: pointer;
-        }
-        .bib-toggle-left { display: flex; align-items: center; gap: 10px; }
-        .bib-toggle-num {
-            font-family: var(--font-title);
-            font-size: 13px; font-weight: 600;
-            color: var(--primary);
-            width: 26px; height: 26px;
-            border-radius: 7px;
-            background: var(--primary-glow);
-            display: flex; align-items: center; justify-content: center;
-        }
-        .bib-toggle-text {
-            font-family: var(--font-title);
-            font-size: 12px; font-weight: 600;
-            color: var(--slate);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .bib-chevron {
-            width: 18px; height: 18px;
-            color: var(--text-muted);
-            transition: transform 0.3s;
-        }
-        .bib-section.open .bib-chevron { transform: rotate(180deg); }
-        .bib-content {
-            max-height: 0; overflow: hidden;
-            transition: max-height 0.35s ease;
-        }
-        .bib-section.open .bib-content { max-height: 800px; }
-        .bib-list { padding: 0 0 8px; }
-        .bib-item {
-            display: flex; gap: 10px; align-items: flex-start;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(226,232,240,0.5);
-        }
-        .bib-item:last-child { border-bottom: none; }
-        .bib-num {
-            font-family: var(--font-title);
-            font-size: 12px; font-weight: 600;
-            color: var(--primary);
-            min-width: 16px; padding-top: 2px;
-        }
-        .bib-ref {
-            font-family: var(--font-body);
-            font-size: 13px; color: var(--slate);
-            line-height: 1.55;
-        }
-
-        /* ═══════════════════════════════════════════
-           FOOTER
-        ═══════════════════════════════════════════ */
-        .footer {
-            margin-top: 28px;
-            padding: 18px 0 8px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-        .motivation {
-            position: relative;
-            margin-bottom: 14px;
-            padding: 0 16px;
-        }
-        .motivation-icon {
-            position: absolute;
-            left: 2px; top: 0;
-            font-size: 11px;
-        }
-        .motivation-text {
-            font-family: var(--font-body);
-            font-size: 12px;
-            font-style: italic;
-            color: var(--text-muted);
-            line-height: 1.5;
-            text-align: center;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .footer-logo { text-align: center; margin-bottom: 12px; }
-        .footer-logo-text {
-            font-family: var(--font-title);
-            font-size: 13px; font-weight: 400;
-            color: var(--text-muted);
-            opacity: 0.45; letter-spacing: -0.3px;
-        }
-        .footer-social {
-            display: flex; justify-content: center; gap: 20px;
-            margin-bottom: 8px;
-        }
-        .footer-link {
-            display: flex; align-items: center; gap: 5px;
-            text-decoration: none;
-            font-family: var(--font-title);
-            font-size: 11px; font-weight: 500;
-            color: var(--text-muted);
-            transition: color 0.2s;
-        }
-        .footer-link:hover { color: var(--primary); }
-        .footer-link svg { width: 14px; height: 14px; }
-        .footer-copy {
-            font-family: var(--font-title);
-            font-size: 10px; color: var(--text-muted);
-            opacity: 0.5; letter-spacing: 0.5px;
-            margin-top: 4px;
-        }
-
-        /* ═══════════════════════════════════════════
-           SCROLL TO TOP
-        ═══════════════════════════════════════════ */
-        .scroll-top {
-            position: fixed;
-            bottom: 20px; right: 16px;
-            width: 38px; height: 38px;
-            border-radius: 50%;
-            background: var(--primary);
-            border: none; color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 12px rgba(24,130,140,0.3);
-            opacity: 0; transform: translateY(10px);
-            transition: opacity 0.3s, transform 0.3s;
-            pointer-events: none; z-index: 40;
-        }
-        .scroll-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-        .scroll-top:active { transform: scale(0.92); }
-        .scroll-top svg { width: 18px; height: 18px; }
-
-        /* ═══════════════════════════════════════════
-           BOTTOM BAR
-        ═══════════════════════════════════════════ */
-        .bottom-bar {
-            position: fixed; bottom: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--navy), var(--primary), var(--accent));
-            z-index: 50;
-        }
-
-        /* ═══════════════════════════════════════════
-           RESPONSIVE
-        ═══════════════════════════════════════════ */
-        @media (max-width: 420px) {
-            /* el diagnostico es el protagonista: no se encoge en pantallas chicas */
-            .answer-text { font-size: 20px; }
-        }
-        @media (min-width: 768px) {
-            :root { --font-size-base: 17px; }
-            .answer-text { font-size: 16px; }
-            .tip-text { font-size: 17px; }
-            .bib-ref { font-size: 14px; }
-        }
-
-        /* ═══════════════════════════════════════════════════════════════
-           REDISEÑO 2026-08 — se añade al final para ganar por orden.
-           Estructura tomada de la maqueta: encabezado con logotipo, titulo
-           grande, tarjetas por opcion, TIP con su gradiente, FAB flotante.
-           ═══════════════════════════════════════════════════════════════ */
-        :root{ --base:16px; --ft:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; }
-        svg{display:block}
-        /* .quien img{display:block} le ganaba a [hidden] y la imagen vacia se pintaba */
-        [hidden]{display:none !important}
-
-        /* ── Barra superior: logotipo completo y la foto de quien lee ── */
-        .header{padding:16px 0 6px !important}
-        .header-left{gap:8px !important}
-        .header-birrete{width:26px !important;height:26px !important}
-        .header-divider{display:none}
-        .header-logo-text{font-family:var(--ft) !important;font-size:14.5px !important;
-          font-weight:700 !important;letter-spacing:-0.02em !important;margin-top:0 !important}
-        .header-case{display:none}
-        .ctrl-btns{display:none !important}
-        /* Solo aparece dentro de Telegram: fuera no hay usuario que mostrar. */
-        /* Redondo, como los avatares de Telegram: cuadrado desentonaba al lado
-           de la propia interfaz de la app. Es la unica excepcion a los
-           cuadraditos, igual que el boton +. */
-        .quien{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;
-          border:1px solid var(--border);
-          background:color-mix(in srgb,var(--primary) 10%,transparent);
-          display:flex;align-items:center;justify-content:center}
-        .quien img{width:100%;height:100%;object-fit:cover}
-        .quien-ini{font-family:var(--ft);font-size:12px;font-weight:700;color:var(--primary)}
-        .divider--primary{display:none}
+        /* ── Barra superior ── */
+        .barra {
+            position: sticky; top: 0; z-index: 20;
+            height: 52px; display: flex; align-items: center; gap: 8px;
+            padding: 0 8px 0 16px;
+            background: var(--fondo); border-bottom: 1px solid var(--linea);
+        }
+        .marca { display: flex; align-items: center; gap: 8px; margin-right: auto; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+        .birrete { width: 26px; height: 26px; flex-shrink: 0; }
+        .birrete svg { width: 100%; height: 100%; }
+        [data-theme="dark"] .birrete .brr-1 { fill: #3FD3DB; }
+        [data-theme="dark"] .birrete .brr-4 { fill: #2AA3AC; }
+        [data-theme="dark"] .birrete .brr-2 { fill: #1F7C85; }
+        [data-theme="dark"] .birrete .brr-3 { fill: #1A6B72; }
+        .quien { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; background: var(--marca-suave); }
+        .quien img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .quien-ini { font-size: 12px; font-weight: 700; color: var(--marca-tinta); }
+        .accion { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--texto2);
+            transition: transform .16s var(--curva), background-color .15s ease; }
+        .accion:active { transform: scale(.96); background: var(--linea); }
+        .accion svg { width: 22px; height: 22px; }
+        .accion.letra { font-size: 15px; font-weight: 700; }
+        .accion.letra.active { color: var(--marca-tinta); }
+        .accion .sol { display: none; }
+        [data-theme="dark"] .accion .luna { display: none; }
+        [data-theme="dark"] .accion .sol { display: block; }
 
         /* ── Encabezado del caso ── */
-        .chips{padding:16px 0 0 !important;gap:7px !important}
-        .chip{font-family:var(--ft) !important;font-size:9.5px !important;
-          letter-spacing:.5px !important;padding:6px 10px !important;
-          border-radius:9px !important}
-        .hero{padding:18px 0 6px !important}
-        .eyebrow-row{display:none !important}
-        .answer-section{margin:0 !important;padding:0 !important;border:none !important;
-          background:none !important}
-        .answer-text{font-family:var(--ft) !important;font-size:32px !important;
-          font-weight:700 !important;letter-spacing:-0.032em !important;
-          line-height:1.05 !important;color:var(--text) !important}
-        .answer-label{font-family:var(--ft) !important;font-size:19px !important;
-          font-weight:700 !important;letter-spacing:-0.018em !important;
-          color:var(--primary) !important;text-transform:none !important;
-          margin:9px 0 0 !important;order:2}
-        .answer-section{display:flex;flex-direction:column}
-        .answer-check{display:none !important}
-        .divider{display:none}
+        .cabeza { padding-top: 16px; }
+        .cabeza h1 { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+        .cabeza .sub { margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--tenue); }
 
-        /* ── Titulo de seccion con chevron ── */
-        .sec{display:flex;align-items:center;gap:5px;font-family:var(--ft);
-          font-size:19px;font-weight:700;letter-spacing:-0.022em;margin:26px 0 12px;
-          color:var(--text)}
-        .sec svg{width:16px;height:16px;color:var(--text-muted)}
+        /* ── Opciones: la correcta primero y abierta; acordeón de una sola fila ── */
+        /* Sin tarjetas (JP, 1-dic-2026: «quita la burbuja… estilo Apple… aprovecha los laterales»):
+           lista de borde a borde con líneas finas, como las listas de iOS; el texto usa todo el ancho. */
+        .opciones { margin: 20px -16px 0; border-top: 1px solid var(--linea); }
+        .op { border-bottom: 1px solid var(--linea); }
+        .op-cab { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-align: left;
+            transition: background-color .15s ease; }
+        .op-cab:active { background: var(--marca-suave); }
+        @media (hover: hover) { .op-cab:hover { background: rgba(127,127,127,.06); } }
+        .letra-op { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+            border: 1.5px solid var(--linea-fuerte); font-size: 13px; font-weight: 700; color: var(--texto2); }
+        .nombre { flex: 1; font-size: var(--base); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+        .flecha { width: 20px; height: 20px; flex-shrink: 0; color: var(--tenue); transition: transform .2s var(--curva); }
+        .op.abierta .flecha { transform: rotate(180deg); }
+        /* El texto empieza donde empieza el nombre de la opción (JP, 1-dic-2026): 16 + letra 26 + 12 = 54 px */
+        .cuerpo { display: none; padding: 0 16px 20px 54px; font-size: var(--base); line-height: 1.5; color: var(--texto2); text-wrap: pretty; }
+        .op.abierta .cuerpo { display: block; }
+        .cuerpo p + p, .cuerpo ol + p, .cuerpo ul + p, .cuerpo p + ol, .cuerpo p + ul { margin-top: 12px; }
+        .cuerpo ol, .cuerpo ul { padding-left: 20px; }
+        .cuerpo li + li { margin-top: 4px; }
+        .cuerpo li::marker { font-weight: 600; color: var(--texto); }
+                /* Incorrectas: aro rojo sin relleno, para distinguirlas de un vistazo (JP, 1-dic-2026) */
+        .op:not(.ok) .letra-op { border-color: var(--mal); color: var(--mal); }
+        .op.ok .letra-op { background: var(--ok); border: 0; color: #fff; box-shadow: var(--luz-ok); }
+        .op.ok .letra-op svg { width: 16px; height: 16px; }
+        .op.ok .nombre, .op.ok .flecha { color: var(--ok-tinta); }
+        .op.ok .etq { font-size: 13px; font-weight: 700; color: var(--ok-tinta); }
+        .op.ok .cuerpo { color: var(--texto); }
 
-        /* ── Tarjeta de opcion ── */
-        .opc{background:var(--bg);border:1px solid var(--border);border-radius:16px;
-          margin-bottom:10px;padding:16px}
-         /* Los tres elementos comparten eje: con titulos de dos lineas, tener la
-           letra y la X ancladas arriba dejaba el texto colgando. */
-        .opc-cab{display:flex;align-items:center;gap:11px;margin-bottom:10px}
-        .opc-cab .fila-n{flex:1;font-family:var(--ft);font-size:16px;
-          font-weight:600;letter-spacing:-0.01em;color:var(--text)}
-        .fila-ico{width:30px;height:30px;border-radius:11px;flex-shrink:0;
-          display:flex;align-items:center;justify-content:center;
-          font-family:var(--ft);font-weight:700;font-size:14px}
-        .fila-ico.ok{background:color-mix(in srgb,var(--primary) 18%,transparent);
-          color:var(--primary)}
-        .fila-ico.ok svg{width:17px;height:17px}
-        .fila-ico.no{background:var(--border);color:var(--text-body)}
-        .opc-est{width:26px;height:26px;border-radius:8px;flex-shrink:0;
-          background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);
-          display:flex;align-items:center;justify-content:center}
-        .opc-est svg{width:14px;height:14px}
-        .ok-est{width:auto;height:auto;background:none;border-radius:0;
-          font-family:var(--ft);font-size:12.5px;font-weight:700;color:var(--primary)}
-        .opc>p{font-size:calc(var(--base) - 1.5px);color:var(--text-body);line-height:1.6}
-        .opc>p+p{margin-top:13px}
-        .opc>p b{color:var(--text);font-weight:600}
-        /* Listas dentro de un parrafo ("1." / "-" al inicio de linea): se
-           dibujan como lista y no corridas en una sola linea. */
-        .opc>ol,.opc>ul{font-size:calc(var(--base) - 1.5px);color:var(--text-body);
-          line-height:1.6;margin:8px 0 0;padding-left:22px}
-        .opc>ol li+li,.opc>ul li+li{margin-top:4px}
-        .opc>ol li::marker{font-weight:600;color:var(--text)}
-        .opc>ol b,.opc>ul b{color:var(--text);font-weight:600}
-        .opc>ol+p,.opc>ul+p{margin-top:13px}
-        .justification ol,.justification ul{margin:-14px 0 26px;padding-left:22px}
-        .opc summary{cursor:pointer;list-style:none;margin-bottom:0;
-          -webkit-tap-highlight-color:transparent}
-        .opc summary::-webkit-details-marker{display:none}
-        .opc[open] summary{margin-bottom:10px}
-        .opc-flecha{width:17px;height:17px;color:var(--text-muted);flex-shrink:0;
-          transition:transform .2s ease}
-        .opc[open] .opc-flecha{transform:rotate(180deg)}
+        /* ── Tip Acamédico ── */
+        .tip { margin-top: 24px; }
+        .tip-cab { display: flex; align-items: center; gap: 8px; font-size: var(--base); font-weight: 700; }
+        .tip-cab svg { width: 22px; height: 22px; color: var(--bulbo); }
+        .tip-cab span { color: var(--marca-tinta); }
+        .tip-texto { margin-top: 8px; padding-left: 30px; font-size: var(--base); line-height: 1.5; color: var(--texto2); text-wrap: pretty; }
 
-        /* ── TIP: burbuja con su gradiente teal→magenta ── */
-        .tip-section{background:color-mix(in srgb,var(--primary) 4%,var(--bg)) !important;
-          border:1px solid color-mix(in srgb,var(--primary) 20%,transparent);
-          border-radius:16px !important;overflow:hidden;margin:22px 0 0 !important}
-        .tip-inner{padding:16px !important}
-        .tip-header{gap:10px !important;margin-bottom:13px !important}
-        .tip-icon{border-radius:10px !important}
-        .tip-label{font-family:var(--ft) !important}
-        /* La linea se corre hacia el texto sin mover el texto: lo que baja es el
-           hueco entre ambos (16 -> 9), y el margen devuelve esos 7 px para que el
-           parrafo siga arrancando donde arrancaba. */
-        .tip-text{font-size:calc(var(--base) - 1.5px) !important;line-height:1.55 !important;
-          margin-left:7px !important;
-          padding-left:9px !important;border-left:2px solid var(--primary) !important}
+        /* ── Recurso adicional (imágenes) ── */
+        .img-accordion { margin: 24px -16px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+        .img-toggle { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: var(--base); font-weight: 600; }
+        .img-toggle .n { color: var(--tenue); font-weight: 400; font-variant-numeric: tabular-nums; }
+        .img-toggle .flecha { margin-left: auto; }
+        .img-accordion.open .flecha { transform: rotate(180deg); }
+        .img-content { display: none; padding: 0 16px 16px; }
+        .img-accordion.open .img-content { display: block; }
+        .img-content img { width: 100%; border-radius: 8px; cursor: zoom-in; -webkit-user-drag: none; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
+        [data-theme="dark"] .img-content img { outline-color: rgba(255,255,255,.1); }
+        .img-content img + img { margin-top: 12px; }
 
-        /* ── Bibliografia y recurso: encabezado propio ── */
-        .bib-section{padding:0 !important;margin-top:26px}
-        .bib-toggle-num{font-family:var(--ft) !important;border-radius:7px !important}
-        .img-accordion{margin:26px 0 0 !important}
-        .img-content img{border-radius:16px}
+        /* ── Visor de imágenes ── */
+        .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.94);
+            align-items: center; justify-content: center; flex-direction: column; overflow: hidden; touch-action: none; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; will-change: transform;
+            -webkit-user-drag: none; transition: transform .18s ease-out; }
+        .lightbox.dragging img { transition: none; }
+        .lb-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; padding: 12px 16px; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent); }
+        .lb-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+            background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+        .lb-btn:active { background: rgba(255,255,255,.3); }
+        .lb-btn svg { width: 20px; height: 20px; }
+        .lb-right { display: flex; gap: 8px; }
+        .lb-zoom { min-width: 48px; text-align: center; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); font-variant-numeric: tabular-nums; }
+        .lightbox-hint { position: absolute; left: 0; right: 0; bottom: 24px; z-index: 2; text-align: center; font-size: 13px;
+            color: rgba(255,255,255,.6); pointer-events: none; transition: opacity .25s; }
+        .lightbox.zoomed .lightbox-hint { opacity: 0; }
 
-        /* ── Pie: el birrete acompaña a la palabra ── */
-        .footer-logo{display:flex;align-items:center;justify-content:center;gap:6px}
-        .pie-birrete{width:16px;height:16px;display:block}
-        .pie-birrete svg{width:100%;height:100%}
-        [data-theme="dark"] .pie-birrete .brr-1{fill:#3FD3DB}
-        [data-theme="dark"] .pie-birrete .brr-4{fill:#2AA3AC}
-        [data-theme="dark"] .pie-birrete .brr-2{fill:#1F7C85}
-        [data-theme="dark"] .pie-birrete .brr-3{fill:#1A6B72}
-        .footer-logo-text{font-family:var(--ft) !important;font-weight:600 !important}
+        /* ── Bloque de revisión (solo si el caso no está publicado) ── */
+        .revision { margin: 16px -16px 0; padding: 16px; background: rgba(127,127,127,.07);
+            border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+        .revision-tag { margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--tenue); }
+        .revision-vineta { font-size: calc(var(--base) - 1px); line-height: 1.5; color: var(--texto2); }
+        .revision-vineta p + p { margin-top: 10px; }
+        .labs { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 8px; margin: 2px 0 12px; font-size: .9em; line-height: 1.4; }
+        .lab-tabla { display: grid; grid-template-columns: max-content max-content; column-gap: 16px; align-content: start; }
+        .labs .lab-g { padding-left: 12px; }
+        .labs .lab-v { font-variant-numeric: tabular-nums; }
+        .labs .lab-t { grid-column: 1 / -1; font-weight: 700; padding-top: 4px; }
+        .labs .lab-t:first-child { padding-top: 0; }
+        .revision-ops { list-style: none; margin-top: 12px; }
+        .revision-ops li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 8px;
+            font-size: calc(var(--base) - 1px); line-height: 1.45; color: var(--texto2); }
+        .revision-ops li.ok { background: var(--ok-fondo); color: var(--texto); }
+        .rop-letra { min-width: 14px; flex-shrink: 0; font-weight: 700; color: var(--tenue); }
+        .revision-ops li.ok .rop-letra, .rop-marca { color: var(--ok-tinta); }
+        .rop-texto { flex: 1; }
+        .rop-marca { flex-shrink: 0; font-size: 13px; font-weight: 700; }
 
-        /* ── FAB: un boton, dos funciones ──
-           Arriba de la pagina es el + que despliega Aa y el tema; al bajar se
-           convierte en flecha y sube. Las caras se cruzan girando. */
-        .scroll-top{display:none !important}
-        .fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));
-          display:flex;flex-direction:column;align-items:center;gap:10px;z-index:50}
-        .fab button{cursor:pointer;font-family:var(--ft);border-radius:14px;
-          display:flex;align-items:center;justify-content:center;
-          -webkit-tap-highlight-color:transparent;
-          background:color-mix(in srgb,var(--bg) 70%,transparent);
-          -webkit-backdrop-filter:blur(22px) saturate(180%);
-          backdrop-filter:blur(22px) saturate(180%);
-          border:1px solid var(--border);
-          box-shadow:0 6px 20px rgba(15,23,42,.13), 0 1px 2px rgba(15,23,42,.06)}
-        [data-theme="dark"] .fab button{background:rgba(40,40,40,.7);border-color:#3a3a3a;
-          box-shadow:0 6px 22px rgba(0,0,0,.6)}
-        .fab svg{width:20px;height:20px}
-        .fab-op{width:42px;height:42px;color:var(--text);font-size:13px;font-weight:600;
-          opacity:0;transform:translateY(16px) scale(.72);pointer-events:none;
-          transition:opacity .2s ease, transform .34s cubic-bezier(.34,1.56,.64,1)}
-        .fab.abierto .fab-op{opacity:1;transform:none;pointer-events:auto;
-          transition-delay:calc(var(--i) * 45ms - 45ms)}
-        .fab-op.activo{color:var(--primary);border-color:var(--primary)}
-        .fab .fab-mas{width:52px;height:52px;color:var(--text);border-radius:50%;
-          position:relative}
-        .fab-mas .cara{position:absolute;
-          transition:opacity .15s ease, transform .26s cubic-bezier(.4,0,1,1)}
-        .fab-mas .cara-sube{opacity:0;transform:rotate(-100deg) scale(.55)}
-        .fab.abajo .cara-mas{opacity:0;transform:rotate(100deg) scale(.55)}
-        .fab.abajo .cara-sube{opacity:1;transform:none;
-          transition:opacity .22s ease .06s, transform .44s cubic-bezier(.34,1.6,.5,1) .04s}
-        .fab.abierto .cara-mas{opacity:1;transform:rotate(135deg);
-          transition:transform .4s cubic-bezier(.34,1.6,.5,1)}
-        .fab.abierto .cara-sube{opacity:0;transform:rotate(-100deg) scale(.55)}
-        .fab.abajo .fab-mas{animation:resorte .44s cubic-bezier(.34,1.6,.5,1)}
-        @keyframes resorte{0%{transform:scale(1)}40%{transform:scale(.86)}100%{transform:scale(1)}}
-        @media (prefers-reduced-motion:reduce){
-          .fab-op,.fab-mas .cara{transition:opacity .15s ease}
-          .fab.abierto .fab-op{transform:none}
-          .fab.abajo .fab-mas{animation:none}
+        /* ── Pie ── */
+        .footer { margin-top: 32px; padding: 20px 16px 8px; border-top: 1px solid var(--linea); text-align: center; }
+        .motivation-text { font-size: 13px; font-style: italic; line-height: 1.5; color: var(--tenue);
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .footer-logo { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 16px; }
+        .pie-birrete { width: 16px; height: 16px; }
+        .pie-birrete svg { width: 100%; height: 100%; }
+        [data-theme="dark"] .pie-birrete .brr-1 { fill: #3FD3DB; }
+        [data-theme="dark"] .pie-birrete .brr-4 { fill: #2AA3AC; }
+        [data-theme="dark"] .pie-birrete .brr-2 { fill: #1F7C85; }
+        [data-theme="dark"] .pie-birrete .brr-3 { fill: #1A6B72; }
+        .footer-logo-text { font-size: 13px; font-weight: 600; color: var(--tenue); }
+        .footer-social { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+        .footer-link { min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 8px;
+            text-decoration: none; font-size: 13px; color: var(--tenue); }
+        .footer-link svg { width: 14px; height: 14px; }
+        .footer-copy { font-size: 12px; color: var(--tenue); }
+
+        /* ── Glosario ── */
+        .acm-glosario-termino { cursor: pointer; text-decoration: underline dotted var(--marca) 1.5px; text-underline-offset: .22em; border-radius: 2px; }
+        .acm-glosario-termino:focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; }
+        .acm-glosario-termino[aria-expanded="true"] { background: var(--marca-suave); }
+        .acm-glosario-fondo { position: fixed; inset: 0; z-index: 2000; background: transparent; }
+        .acm-glosario-tarjeta { position: fixed; z-index: 2001; max-height: calc(100dvh - 32px); overflow: auto; padding: 20px;
+            border-radius: 16px; background: var(--fondo); color: var(--texto2); box-shadow: var(--anillo), 0 10px 40px rgba(0,0,0,.2);
+            font-size: 16px; line-height: 1.5; user-select: text; }
+        .acm-glosario-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+        .acm-glosario-cab h3 { font-size: 20px; line-height: 1.3; color: var(--texto); }
+        .acm-glosario-cab button { min-width: 44px; min-height: 44px; font-size: 28px; line-height: 1; color: var(--texto2); }
+        .acm-glosario-tarjeta p { margin: 12px 0 4px; }
+        .acm-glosario-fuente { display: block; margin-bottom: 14px; font-size: 13px; color: var(--marca-tinta); }
+        .acm-glosario-relaciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linea); }
+        .acm-glosario-relaciones > span { width: 100%; font-size: 13px; }
+        .acm-glosario-relacion { padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--marca-tinta); background: var(--marca-suave); box-shadow: var(--anillo); }
+        @media (max-width: 640px) {
+            .acm-glosario-fondo { background: rgba(0,0,0,.4); }
+            .acm-glosario-tarjeta { left: 0; right: 0; bottom: 0; max-height: 75dvh; border-radius: 20px 20px 0 0;
+                padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); }
         }
-        body{padding-bottom:86px}
-        /* Cuando el caso no trae etiquetas, el aire que estas ocupaban quedaba
-           igual y abria un vacio entre el titulo y "La correcta". */
-        /* El hueco muerto estaba entre "Respuesta correcta" y "La correcta", no
-           entre la barra y el titulo: quitarlo de arriba dejaba el encabezado
-           amontonado contra el logotipo. Se recorta abajo y se respeta arriba. */
-        .hero.sin-chips{padding-top:18px !important;padding-bottom:4px !important}
-        /* en modo tarjetas el bloque de texto corrido queda vacio: seguia
-           ocupando su padding y alargaba el hueco */
-        .justification-section:empty,
-        .justification-section:has(> .justification:empty){display:none}
-        .hero + .sec,.justification-section + .sec{margin-top:22px}
-        .justification p:first-child::first-letter{
-          font-size:inherit !important;color:inherit !important;font-weight:inherit !important;
-          float:none !important;line-height:inherit !important;margin:0 !important;
-          font-family:inherit !important}
 
-        /* Tarjetas del glosario: mismas variables del caso, sin colorear el cuerpo. */
-        .acm-glosario-termino { cursor:pointer; text-decoration:underline dotted var(--primary) 1.5px; text-underline-offset:.22em; border-radius:2px; }
-        .acm-glosario-termino:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
-        .acm-glosario-termino[aria-expanded="true"] { background:var(--primary-glow); }
-        .acm-glosario-fondo { position:fixed; inset:0; z-index:2000; background:transparent; }
-        .acm-glosario-tarjeta { position:fixed; z-index:2001; max-height:calc(100dvh - 32px); overflow:auto; padding:20px; border:1px solid var(--border); border-radius:16px; background:var(--bg); color:var(--text-body); box-shadow:0 10px 40px #0003; font-family:var(--font-body); font-size:16px; line-height:1.6; user-select:text; }
-        .acm-glosario-cab { display:flex; align-items:flex-start; gap:16px; justify-content:space-between; margin-bottom:12px; }
-        .acm-glosario-cab h3 { font-family:var(--font-title); font-size:20px; line-height:1.3; color:var(--text); }
-        .acm-glosario-cab button { border:0; background:transparent; color:var(--text-body); cursor:pointer; font-size:28px; line-height:1; min-width:32px; min-height:32px; }
-        .acm-glosario-tarjeta p { margin:12px 0 4px; }
-        .acm-glosario-fuente { display:block; color:var(--primary); font-size:13px; margin-bottom:14px; }
-        .acm-glosario-relaciones { border-top:1px solid var(--border); margin-top:16px; padding-top:12px; display:flex; flex-wrap:wrap; gap:8px; }
-        .acm-glosario-relaciones > span { width:100%; font-size:13px; }
-        .acm-glosario-relacion { color:var(--primary); background:var(--primary-subtle); border:1px solid var(--border); border-radius:8px; padding:5px 9px; cursor:pointer; font:inherit; font-size:14px; }
-        @media(max-width:640px) {
-            .acm-glosario-fondo { background:#0006; }
-            .acm-glosario-tarjeta { left:0; right:0; bottom:0; max-height:75dvh; border-radius:20px 20px 0 0; padding:24px 20px calc(24px + env(safe-area-inset-bottom)); }
+        @media (prefers-reduced-motion: reduce) {
+            .flecha, .accion, .op-cab { transition: none; }
         }
     </style>
 </head>
@@ -867,12 +262,10 @@
         <div id="content">
             <div class="loading-container">
                 <div class="spinner"></div>
-                <div class="loading-text"><div style="font-size:28px;margin-bottom:6px;">🎓</div>Cargando caso clínico...</div>
+                <div class="loading-text">Cargando caso clínico…</div>
             </div>
         </div>
     </div>
-    <button class="scroll-top" id="scrollTop"><svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></svg></button>
-    <div class="bottom-bar"></div>
 
     <script>
         // ─── Theme: sun/moon toggle (starts from system preference) ───
@@ -1333,153 +726,97 @@
             if (!omissions.size) return text;
             return text.split(/\r?\n/).filter(line => !omissions.has(line.trim())).join('\n').replace(/\n{3,}/g, '\n\n').trim();
         }
+        // ─── Piezas de la pantalla (íconos Material de la web y logo real) ───
+        const BIRRETE = '<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"><path class="brr-3" fill="#0e4247" d="m145.66,87.07h0s0-3.1,0-3.1l-49.57,22.81c-3.85,1.78-8.31,1.76-12.16-.01l-49.57-22.89v3.2h0s0,0,0,0v37.58c.5-.03,1-.03,1.51-.03,7.65,0,15.02,1.18,21.96,3.37.05.01.1.03.15.04,10.18,2.88,21.86,8.56,31.13,19.7.04.03.91,1.11.91,1.11,0,0,.87-1.09.91-1.11,9.36-11.24,21.16-16.94,31.4-19.79.05-.01.11-.03.18-.05,6.84-2.12,14.13-3.27,21.67-3.27.5,0,.99,0,1.49.03v-29.77h0v-7.81Z"/><path class="brr-4" fill="#18757e" d="m139.52,117.84s-34.94,3.42-49.52,31.01c0,0-12.19-28.82-55.65-29.38v-32.39l40.97,26.28c7.73,4.96,17.45,5.83,25.86,2.12.15-.07,38.33-17.75,38.33-17.75v20.12Z"/><path class="brr-1" fill="#1ba8af" d="m85.97,31.98L1,66.09l83.37,38.36c3.57,1.64,7.68,1.64,11.25,0l83.37-38.36L94.03,31.98c-2.57-1.11-5.48-1.11-8.05,0Z"/><path class="brr-4" fill="#18757e" d="m95.63,104.45c-6.05,2.78-11.25,0-11.25,0L1,66.09v4.75s0,.13.01.19c.07.58.43,1.09.97,1.34l80.81,37.56c4.57,2.13,9.85,2.13,14.43,0l80.81-37.56c.54-.25.9-.76.97-1.34h0c0-.13.01-.26.01-.39v-4.56l-83.37,38.36Z"/><path class="brr-2" fill="#12585f" d="m163.85,122.56l3.45,20.74h-12.2l3.77-20.59c-2.21-.92-3.77-3.1-3.77-5.64s1.56-4.71,3.77-5.65l.04-36.1-61.56-6.93c-1.44,1.36-4.3,2.21-7.55,2.06-4.6-.21-8.23-2.34-8.12-4.75,0-.14.03-.28.06-.42.08-.36.25-.7.49-1.02,0,0,0,0,0,0,1.23-1.64,4.36-2.7,7.98-2.54,3.92.18,7.14,1.76,7.93,3.71l65.64,7.65-.03,38.46c2.09.97,3.54,3.06,3.54,5.53s-1.4,4.51-3.45,5.48Z"/></svg>';
+        const ICO = { luna: 'M481.15-140q-141.53 0-240.76-99.23-99.23-99.23-99.23-240.77 0-116.15 65.65-202.84 65.65-86.7 179.27-120.62 18.07-5.38 30.53-2.73t20.08 11.73q7.23 8.46 7.69 21.35.46 12.88-5.61 29.8-6.69 20.31-10.16 40.95-3.46 20.63-3.46 42.36 0 98.33 68.84 167.17Q562.82-424 661.15-424q25 0 46.77-4.11 21.77-4.12 40.31-8.27 18.15-4.93 30.69-3.16 12.54 1.77 20.17 8.62 7.37 6.85 9.02 19.15 1.66 12.31-3.34 29.46-30.85 105.62-117.35 173.96Q600.92-140 481.15-140Zm0-45.39q103.23 0 181.35-62.49 78.11-62.5 101.19-149.66-23.46 9.46-49.65 14.19-26.19 4.74-52.89 4.74-117.23 0-199.31-82.08-82.07-82.07-82.07-199.31 0-23.23 4.42-48.62 4.42-25.38 15.5-56.15-92.61 28.16-152.88 107.47-60.27 79.31-60.27 177.3 0 122.77 85.92 208.69t208.69 85.92Zm-5.53-289.69Z', sol: 'M575.15-384.57q39.46-39.18 39.46-95.15 0-55.97-39.18-95.43-39.18-39.46-95.15-39.46-55.97 0-95.43 39.18-39.46 39.18-39.46 95.15 0 55.97 39.18 95.43 39.18 39.46 95.15 39.46 55.97 0 95.43-39.18Zm-222.61 32.03Q300-405.08 300-480q0-74.92 52.54-127.46Q405.08-660 480-660q74.92 0 127.46 52.54Q660-554.92 660-480q0 74.92-52.54 127.46Q554.92-300 480-300q-74.92 0-127.46-52.54ZM72.69-457.31q-9.66 0-16.18-6.56Q50-470.44 50-480.18q0-9.74 6.51-16.13 6.52-6.38 16.18-6.38h104.62q9.66 0 16.18 6.56 6.51 6.57 6.51 16.31 0 9.74-6.51 16.13-6.52 6.38-16.18 6.38H72.69Zm710 0q-9.66 0-16.18-6.56-6.51-6.57-6.51-16.31 0-9.74 6.51-16.13 6.52-6.38 16.18-6.38h104.62q9.66 0 16.17 6.56 6.52 6.57 6.52 16.31 0 9.74-6.52 16.13-6.51 6.38-16.17 6.38H782.69Zm-319-309.2q-6.38-6.52-6.38-16.18v-104.62q0-9.66 6.56-16.17 6.57-6.52 16.31-6.52 9.74 0 16.13 6.52 6.38 6.51 6.38 16.17v104.62q0 9.66-6.56 16.18-6.57 6.51-16.31 6.51-9.74 0-16.13-6.51Zm0 710q-6.38-6.52-6.38-16.18v-104.62q0-9.66 6.56-16.18 6.57-6.51 16.31-6.51 9.74 0 16.13 6.51 6.38 6.52 6.38 16.18v104.62q0 9.66-6.56 16.18Q489.56-50 479.82-50q-9.74 0-16.13-6.51Zm-213.3-621.87-60.47-59.08q-6.69-6.69-6.48-16.15.21-9.46 6.38-16.57 7.11-6.97 16.37-6.97 9.27 0 16.35 7.07L282-710q6.46 7.15 6.46 16.04 0 8.88-6.46 15.49-6.08 6.55-15.31 6.55t-16.3-6.46Zm487.07 488.46L678-250q-6.46-7.13-6.46-16.21 0-9.08 6.96-15.79 6.19-7.08 15.11-6.88 8.93.19 16 7.26l60.47 59.08q6.69 6.69 6.48 16.15-.21 9.46-6.38 16.57-7.11 6.97-16.37 6.97-9.27 0-16.35-7.07ZM678-678q-7.08-6.69-6.88-15.61.19-8.93 7.26-16l59.08-60.47q6.69-6.69 16.15-6.48 9.46.21 16.57 6.38 6.97 7.11 6.97 16.37 0 9.27-7.07 16.35L710-678q-6.46 6.46-15.57 6.46-9.12 0-16.43-6.46ZM189.82-189.82q-6.97-7.11-6.97-16.37 0-9.27 7.07-16.35L250-282q7.03-7.08 15.98-7.08 8.94 0 15.8 7.08 6.91 6.69 6.72 15.61-.19 8.93-6.88 16l-59.08 60.47q-7.08 7.07-16.35 6.86-9.26-.21-16.37-6.76ZM480-480Z' };
+        const FLECHA = '<svg class="flecha" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M469.19-371.46q-4.81-2-9.42-6.62L269.85-568q-6.7-6.69-6.58-16.12.12-9.42 7.19-16.49 7.08-7.08 16.31-7.08 9.23 0 16.31 7.08L480-423.08l177.54-177.53q6.69-6.7 15.81-6.58 9.11.11 16.19 7.19 7.07 7.08 7.07 16.31 0 9.23-7.07 16.3L500.23-378.08q-4.61 4.62-9.42 6.62t-10.81 2q-6 0-10.81-2Z"/></svg>';
+        const CHECK = '<svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m379.15-323.15 363-363.39q6.7-6.31 16.12-6.5 9.42-.19 16.5 6.69 7.08 6.89 7.08 16.31 0 9.42-7.08 16.12L399.38-278.54q-8.61 8.62-20.23 8.62-11.61 0-20.23-8.62l-174.3-174.31q-6.7-6.69-6.58-16.11.11-9.42 7.19-16.31 7.08-6.88 16.31-6.88 9.23 0 16.31 6.69l161.3 162.31Z"/></svg>';
+        const BULBO = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.5v2.2M5.2 4.8l1.55 1.55M18.8 4.8l-1.55 1.55M2.5 12h2.2M19.3 12h2.2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/><path d="M12 5.2c-3.1 0-5.6 2.35-5.6 5.25 0 2.05 1.2 3.8 2.95 4.65V17.2c0 .55.45 1 1 1h3.3c.55 0 1-.45 1-1v-2.1c1.75-.85 2.95-2.6 2.95-4.65 0-2.9-2.5-5.25-5.6-5.25z" fill="currentColor"/><path d="M9.8 18.2h4.4M10.4 20h3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+        // Etiquetas en mayúsculas → oración; las siglas cortas (VIH, EPOC) se conservan.
+        const MENORES = new Set(['Y','E','O','U','A','DE','DEL','LA','LAS','EL','LOS','EN','CON','POR','SIN','AL','PARA','SU','SUS']);
+        function enOracion(t) {
+            if (t !== t.toUpperCase()) return t;
+            return t.split(/\s+/).map((w, i) => {
+                const limpio = w.replace(/[^A-ZÁÉÍÓÚÑÜ]/g, '');
+                if (limpio.length >= 2 && limpio.length <= 4 && !MENORES.has(limpio)) return w;
+                const m = w.toLowerCase();
+                return i === 0 ? m.charAt(0).toUpperCase() + m.slice(1) : m;
+            }).join(' ');
+        }
+
         function renderCase(d) {
             d = rescatarContenido(d);
             const phrase = getPhrase();
-            const caseNum = caseDisplayNum(d.id || '');
             let html = '';
 
-            // ── HEADER ──
-            html += '<div class="header">';
-            html += '<div class="header-left">';
-            html += '<div class="header-birrete"><svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"><path class="brr-3" fill="#0e4247" d="m145.66,87.07h0s0-3.1,0-3.1l-49.57,22.81c-3.85,1.78-8.31,1.76-12.16-.01l-49.57-22.89v3.2h0s0,0,0,0v37.58c.5-.03,1-.03,1.51-.03,7.65,0,15.02,1.18,21.96,3.37.05.01.1.03.15.04,10.18,2.88,21.86,8.56,31.13,19.7.04.03.91,1.11.91,1.11,0,0,.87-1.09.91-1.11,9.36-11.24,21.16-16.94,31.4-19.79.05-.01.11-.03.18-.05,6.84-2.12,14.13-3.27,21.67-3.27.5,0,.99,0,1.49.03v-29.77h0v-7.81Z"/><path class="brr-4" fill="#18757e" d="m139.52,117.84s-34.94,3.42-49.52,31.01c0,0-12.19-28.82-55.65-29.38v-32.39l40.97,26.28c7.73,4.96,17.45,5.83,25.86,2.12.15-.07,38.33-17.75,38.33-17.75v20.12Z"/><path class="brr-1" fill="#1ba8af" d="m85.97,31.98L1,66.09l83.37,38.36c3.57,1.64,7.68,1.64,11.25,0l83.37-38.36L94.03,31.98c-2.57-1.11-5.48-1.11-8.05,0Z"/><path class="brr-4" fill="#18757e" d="m95.63,104.45c-6.05,2.78-11.25,0-11.25,0L1,66.09v4.75s0,.13.01.19c.07.58.43,1.09.97,1.34l80.81,37.56c4.57,2.13,9.85,2.13,14.43,0l80.81-37.56c.54-.25.9-.76.97-1.34h0c0-.13.01-.26.01-.39v-4.56l-83.37,38.36Z"/><path class="brr-2" fill="#12585f" d="m163.85,122.56l3.45,20.74h-12.2l3.77-20.59c-2.21-.92-3.77-3.1-3.77-5.64s1.56-4.71,3.77-5.65l.04-36.1-61.56-6.93c-1.44,1.36-4.3,2.21-7.55,2.06-4.6-.21-8.23-2.34-8.12-4.75,0-.14.03-.28.06-.42.08-.36.25-.7.49-1.02,0,0,0,0,0,0,1.23-1.64,4.36-2.7,7.98-2.54,3.92.18,7.14,1.76,7.93,3.71l65.64,7.65-.03,38.46c2.09.97,3.54,3.06,3.54,5.53s-1.4,4.51-3.45,5.48Z"/></svg></div>';
-            html += '<span class="header-logo-text">ACAMEDICS</span>';
-            html += '<div class="header-divider"></div>';
-            html += '<span class="header-case">Caso #'+esc(String(caseNum))+'</span>';
-            html += '</div>';
-            // Los controles viven en la barra superior, no al lado del titulo:
-            // asi el titulo queda solo, a todo el ancho, y la cabecera se lee de un golpe.
-            html += '<span class="quien" id="lector" hidden>'
-                 +    '<img id="avatar" alt="" hidden>'
-                 +    '<span class="quien-ini" id="inicial"></span>'
-                 +  '</span>';
-            html += '<div class="ctrl-btns">';
-            html += '<button class="font-btn" id="fontCycle" title="Tamaño de letra"><svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z"/></svg></button>';
-            html += '<button class="theme-btn" id="themeToggle" title="Cambiar tema">';
-            html += '<svg class="icon-moon" viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg>';
-            html += '<svg class="icon-sun" viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>';
-            html += '</button></div>';
-            html += '</div>';
+            // ── BARRA SUPERIOR: logo real de ACAMEDICS, foto de quien lee, letra y tema ──
+            html += '<header class="barra">';
+            html += '<div class="marca"><span class="birrete">'+BIRRETE+'</span>ACAMEDICS</div>';
+            html += '<span class="quien" id="lector" hidden><img id="avatar" alt="" hidden><span class="quien-ini" id="inicial"></span></span>';
+            html += '<button class="accion letra" id="fontCycle" aria-label="Tamaño de letra">Aa</button>';
+            html += '<button class="accion" id="themeToggle" aria-label="Modo día o noche">'
+                 +    '<svg class="luna" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="'+ICO.luna+'"/></svg>'
+                 +    '<svg class="sol" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="'+ICO.sol+'"/></svg>'
+                 +  '</button>';
+            html += '</header>';
+            html += '<main class="hoja">';
 
-            // ── PRIMARY DIVIDER ──
-            html += '<div class="divider--primary"></div>';
-
-            // ── CHIPS de especialidad / sistema ──
-            // Salen del titulo del .md ("PEDIATRIA - SISTEMA NERVIOSO - Topico").
-            // Si el caso no trae tags, no se dibuja nada.
-            const tags = Array.isArray(d.tags) ? d.tags.filter(t => t && String(t).trim()) : [];
+            // ── ENCABEZADO: especialidad y tema, en oración (las etiquetas llegan en mayúsculas) ──
+            const tags = Array.isArray(d.tags) ? d.tags.map(t => String(t || '').trim()).filter(Boolean) : [];
             if (tags.length) {
-                html += '<div class="chips">';
-                tags.slice(0, 4).forEach(t => {
-                    html += '<span class="chip">' + esc(String(t).trim()) + '</span>';
-                });
+                html += '<div class="cabeza"><h1>'+esc(enOracion(tags[0]))+'</h1>';
+                if (tags.length > 1) html += '<p class="sub">'+esc(tags.slice(1, 4).map(enOracion).join(' · '))+'</p>';
                 html += '</div>';
             }
 
             // ── BLOQUE DE REVISION (solo mientras el caso NO esta publicado) ──
-            // Deja ver la viñeta y las opciones para verificar el caso completo
-            // antes de mandarlo al canal. Al publicarse desaparece solo.
             const vignetteImages = d.vignette_images || [];
             if ((d.published === false || vignetteImages.length) && (d.vignette || (d.options || []).length)) {
                 html += '<div class="revision">';
                 if (d.published === false) html += '<div class="revision-tag">Vista previa · solo tú ves esto</div>';
-                if (d.vignette) {
-                    html += '<div class="revision-vineta">' + vinetaHtml(vignetteText(d)) + '</div>';
-                }
+                if (d.vignette) html += '<div class="revision-vineta">' + vinetaHtml(vignetteText(d)) + '</div>';
                 vignetteImages.forEach(a => {
                     html += '<figure style="margin:16px 0"><img style="max-width:100%;height:auto" src="'+esc(a.url)+'" alt="'+esc(a.alt || 'Imagen clínica')+'" data-full="'+esc(a.url)+'">';
                     html += '<figcaption style="font-size:12px;line-height:1.5">'+esc(a.credit)+'<br><a href="'+esc(a.source)+'" target="_blank" rel="noopener">Fuente</a> · <a href="'+esc(a.license)+'" target="_blank" rel="noopener">'+esc(a.license_label)+'</a></figcaption></figure>';
                 });
-                const ops = d.published === false && Array.isArray(d.options) ? d.options : [];
-                if (ops.length) {
+                const opsRev = d.published === false && Array.isArray(d.options) ? d.options : [];
+                if (opsRev.length) {
                     html += '<ul class="revision-ops">';
-                    ops.forEach(o => {
+                    opsRev.forEach(o => {
                         const esCorrecta = (o.letter || '').toUpperCase() === (d.correct_letter || '').toUpperCase();
-                        html += '<li class="' + (esCorrecta ? 'ok' : '') + '">'
-                             +    '<span class="rop-letra">' + esc(o.letter || '') + '</span>'
-                             +    '<span class="rop-texto">' + esc(o.text || '') + '</span>'
-                             +    (esCorrecta ? '<span class="rop-marca">correcta</span>' : '')
-                             +  '</li>';
+                        html += '<li class="' + (esCorrecta ? 'ok' : '') + '"><span class="rop-letra">' + esc(o.letter || '') + '</span>'
+                             +  '<span class="rop-texto">' + esc(o.text || '') + '</span>'
+                             +  (esCorrecta ? '<span class="rop-marca">Correcta</span>' : '') + '</li>';
                     });
                     html += '</ul>';
                 }
                 html += '</div>';
             }
 
-            // ── HERO: title + answer ──
-            html += '<div class="hero'+(tags.length ? '' : ' sin-chips')+'">';
-            html += '<div class="eyebrow-row">';
-            html += '<h2 class="hero-title">Análisis y fundamentación del caso clínico</h2>';
-            html += '</div>';
-            if (d.correct_letter && d.correct_text) {
-                html += '<div class="answer-section">';
-                html += '<div class="answer-label">' + "<svg class=\"answer-check\" viewBox=\"0 0 256 256\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z\"/></svg>" + 'Respuesta correcta'+(d.correct_letter ? ' · opción '+esc(d.correct_letter.toUpperCase()) : '')+'</div>';
-                html += '<div class="answer-text">'+esc(d.correct_text)+'</div>';
-                html += '</div>';
-            }
-            html += '</div>';
-
-            // ── DIVIDER ──
-            html += '<div class="divider"></div>';
-
-            // ── JUSTIFICATION ──
+            // ── OPCIONES: la correcta primero y abierta, luego las incorrectas por letra ──
             if (d.justification) {
-                html += '<div class="justification-section">';
-                html += '<div class="justification" id="justText" data-glosario-bloque="correcta">';
-
                 let justText = d.justification;
-                // Fix option-letter references in justification text
                 justText = justText.replace(/((?:opci[oó]n|respuesta|alternativa|inciso|literal|la|el|\()\s*)\n\s*([A-Fa-f][.),:]\s*)/gi, '$1$2');
                 justText = justText.replace(/\n\s*([A-Fa-f][.)]\s+[a-záéíóúñ])/g, ' $1');
                 justText = justText.replace(/\n\s*(\(?[A-Fa-f][.)]\)?)\s*\n/g, ' $1 ');
+                const paras = (/\n\s*\n/.test(justText) ? justText.split(/\n\s*\n/) : justText.split(/\n/)).filter(p => p.trim());
 
-                const hasDoubleNL = /\n\s*\n/.test(justText);
-                let paras;
-                if (hasDoubleNL) {
-                    paras = justText.split(/\n\s*\n/).filter(p=>p.trim());
-                } else {
-                    paras = justText.split(/\n/).filter(p=>p.trim());
-                }
-                // ── Dos modos, segun lo que el caso permita ─────────────────────
-                // Con separador (casos nuevos): cada opcion en su tarjeta, con su
-                // letra, su marca y su parrafo. Sin separador (los ya publicados):
-                // la justificacion corrida, como siempre. Se midio sobre los 121
-                // casos publicados: el 99 % no trae separador, y emparejar los
-                // parrafos por el nombre de la opcion solo acierta en el 41 %.
-                // Con esa tasa, rotular mal un parrafo de la correcta como descarte
-                // es un error clinico de presentacion: por eso no se adivina.
-                // "Incorrectas" a secas es el titulo nuevo; el "¿Por que no las otras?"
-                // se conserva porque los casos ya escritos lo traen.
+                // Separador entre la correcta y los descartes (ver la nota historica
+                // del modo tarjetas): sin separador no se adivina a que opcion va cada parrafo.
                 const esTituloOtras = t =>
                     /^\**\s*¿?\s*por\s+qu[ée]\s+no\s+(las\s+)?(otras|dem[áa]s)/i.test(t) ||
                     /^\**\s*(las\s+)?(opciones\s+)?incorrectas\s*\**\s*:?\s*$/i.test(t);
-                const esRaya        = t => /^\s*([-*_])\1{2,}\s*$/.test(t);
-                const abreDescarte  = t => /^\*\*\s*[A-F][.)]\s/.test(t);
-
-                // Una linea que abre con "1." / "1)" / "-" / "•" es un item de lista.
-                // Con dos o mas items, el parrafo conserva sus saltos (uno por item)
-                // para dibujarlo como lista; lo demas se une como siempre.
+                const esRaya       = t => /^\s*([-*_])\1{2,}\s*$/.test(t);
+                const abreDescarte = t => /^\*\*\s*[A-F][.)]\s/.test(t);
                 const esItem = l => /^(\d{1,2}[.)]|[-•])\s+\S/.test(l);
                 const fusion = p => {
-                    const ls = p.split('\n').map(l=>l.trim()).filter(l=>l);
+                    const ls = p.split('\n').map(l => l.trim()).filter(l => l);
                     if (ls.filter(esItem).length < 2) return ls.join(' ');
-                    // cada item en su linea; el texto que no es item se une al
-                    // texto anterior que tampoco lo es (antes o despues de la lista)
                     const out = []; let previoItem = true;
-                    ls.forEach(l => {
-                        const item = esItem(l);
-                        if (item || previoItem) out.push(l); else out[out.length-1] += ' ' + l;
-                        previoItem = item;
-                    });
+                    ls.forEach(l => { const item = esItem(l); if (item || previoItem) out.push(l); else out[out.length-1] += ' ' + l; previoItem = item; });
                     return out.join('\n');
                 };
-                const cuerpos = paras.map(fusion);
-                const corte = cuerpos.findIndex(t => esTituloOtras(t) || esRaya(t) || abreDescarte(t));
-
-                // Parrafo -> HTML. Sin saltos: un <p> como siempre. Con saltos (ver
-                // fusion): texto en <p> y los items en <ol> o <ul>, conservando
-                // las negritas selectivas del autor.
-                function cuerpoHtml(t){
+                function cuerpoHtml(t) {
                     if (!t.includes('\n')) return '<p>'+mdBold(esc(t))+'</p>';
                     let h = '', lista = null;
                     const cerrar = () => { if (lista) { h += '</'+lista+'>'; lista = null; } };
@@ -1487,158 +824,95 @@
                         const m = l.match(/^(\d{1,2})[.)]\s+(.*)$/) || l.match(/^([-•])\s+(.*)$/);
                         if (!m) { cerrar(); h += '<p>'+mdBold(esc(l))+'</p>'; return; }
                         const tipo = /\d/.test(m[1]) ? 'ol' : 'ul';
-                        if (lista !== tipo) {
-                            cerrar(); lista = tipo;
-                            h += (tipo === 'ol' && m[1] !== '1') ? '<ol start="'+m[1]+'">' : '<'+tipo+'>';
-                        }
+                        if (lista !== tipo) { cerrar(); lista = tipo; h += (tipo === 'ol' && m[1] !== '1') ? '<ol start="'+m[1]+'">' : '<'+tipo+'>'; }
                         h += '<li>'+mdBold(esc(m[2]))+'</li>';
                     });
                     cerrar();
                     return h;
                 }
 
-                if (corte === -1) {
-                    // ── MODO CORRIDO ──
-                    cuerpos.forEach(t => { html += cuerpoHtml(t); });
-                    html += '</div></div>';
-                } else {
-                    // ── MODO TARJETAS ──
-                    html += '</div></div>';   // cierra el bloque de texto corrido
+                const cuerpos = paras.map(fusion);
+                const corte = cuerpos.findIndex(t => esTituloOtras(t) || esRaya(t) || abreDescarte(t));
+                const ops = Array.isArray(d.options) ? d.options : [];
+                const letraOk = (d.correct_letter || '').toUpperCase();
+                const opOk = ops.find(o => (o.letter || '').toUpperCase() === letraOk);
+                const nombreOk = d.correct_text || (opOk ? opOk.text : '') || ('Opción ' + letraOk);
 
-                    const ops = Array.isArray(d.options) ? d.options : [];
-                    const letraOk = (d.correct_letter || '').toUpperCase();
+                // La correcta: todo lo anterior al corte (o el texto completo si no hay corte)
+                const textoOk = (corte === -1 ? cuerpos : cuerpos.slice(0, corte)).map(cuerpoHtml).join('');
+                html += '<div class="opciones" id="opciones">';
+                html += '<div class="op ok abierta"><button class="op-cab" aria-expanded="true">'
+                     +    '<span class="letra-op" aria-label="Opción '+esc(letraOk)+', correcta">'+CHECK+'</span>'
+                     +    '<span class="nombre">'+esc(nombreOk)+'</span><span class="etq">Correcta</span>'+FLECHA
+                     +  '</button><div class="cuerpo" data-glosario-bloque="correcta">'+textoOk+'</div></div>';
 
-                    // La correcta: todo lo anterior al corte, en una sola tarjeta
-                    html += '<div class="sec">La correcta'
-                         +  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>';
-                    html += '<div class="opc">';
-                    html += '<div class="opc-cab"><span class="fila-ico ok">'
-                         +  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
-                         +  '</span><span class="fila-n">'+esc('Opción '+letraOk)+'</span>'
-                         +  '<span class="ok-est">Correcta</span></div>';
-                    html += '<div data-glosario-bloque="correcta">';
-                    cuerpos.slice(0, corte).forEach(t => { html += cuerpoHtml(t); });
-                    html += '</div></div>';
-
-                    // Los descartes: uno por parrafo, en el orden en que vienen
+                // Las incorrectas, una fila por opcion
+                if (corte !== -1) {
                     const resto = cuerpos.slice(corte).filter(t => !esTituloOtras(t) && !esRaya(t));
-                    if (resto.length) {
-                        html += '<div class="sec">Incorrectas'
-                             +  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>';
-                        const malas = ops.filter(o => (o.letter||'').toUpperCase() !== letraOk);
-                        // El transporte identifica el cuerpo completo de cada opción.
-                        // Un segundo párrafo pertenece a esa misma opción, no a otra tarjeta.
-                        // Los casos antiguos conservan su lector cuando faltan esos cuerpos.
-                        const estructuradas = malas.length > 0 && malas.every(o =>
-                            typeof o.justification === 'string' && o.justification.trim());
-                        const filas = estructuradas
-                            ? malas.map(o => '(opción '+(o.letter||'').toUpperCase()+') '+o.justification.trim())
-                            : resto;
-                        filas.forEach((t, i) => {
-                            const o = malas[i];
-                            // La letra sale de la opcion cuando el parrafo la nombra al
-                            // abrir ("**B. Candidiasis**"); si no, del orden de la lista.
-                            // La letra sale, por orden de fiabilidad:
-                            //   1. "(opcion A)" dentro del parrafo — explicita, no depende
-                            //      del orden en que vengan los descartes
-                            //   2. "**B. Nombre**" al abrir el parrafo (formato anterior)
-                            //   3. el orden de la lista de opciones (ultimo recurso)
-                            // Se acepta "(opcion B)" y tambien "la opcion B" suelta:
-                            // varios casos ya publicados usan la segunda, y adaptar
-                            // el lector es preferible a reescribir texto clinico.
-                            const mParen = t.match(/\(\s*opci[oó]n\s+([A-F])\s*\)/i)
-                                        || t.match(/\bla\s+opci[oó]n\s+([A-F])\b/i);
-                            const mAbre  = t.match(/^\*\*\s*([A-F])[.)]\s*([^*]+?)\s*\*\*/);
-                            let letra, nombre, texto = t;
-                            if (mParen) {
-                                letra = mParen[1].toUpperCase();
-                                const op = ops.find(x => (x.letter||'').toUpperCase() === letra);
-                                nombre = op ? (op.text||'') : '';
-                                // el "(opcion A)" era para mi, no para quien lee
-                                // si la marca era "la opcion B", se quita entera
-                                texto = t.replace(mParen[0], '').replace(/[ \t]{2,}/g, ' ')
-                                         .replace(/[ \t]+([,.;:])/g, '$1').replace(/[ \t]+\n/g, '\n').trim();
-                            } else if (mAbre) {
-                                letra = mAbre[1]; nombre = mAbre[2];
-                                texto = t.replace(mAbre[0], '').replace(/^[\s.:—–-]+/, '');
-                            } else {
-                                letra  = o ? (o.letter||'').toUpperCase() : '';
-                                nombre = o ? (o.text||'') : '';
-                            }
-                            html += '<details class="opc"><summary class="opc-cab">'
-                                 +   '<span class="fila-ico no">'+esc(letra)+'</span>'
-                                 +   '<span class="fila-n">'+esc(nombre)+'</span>'
-                                 +   '<span class="opc-est" aria-label="Incorrecta">'
-                                 +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
-                                 +   '</span>'
-                                 +   '<svg class="opc-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
-                                 +  '</summary><div data-glosario-bloque="'+esc(letra)+'">'+(estructuradas
-                                     ? texto.split(/\n\s*\n/).filter(p=>p.trim()).map(p=>cuerpoHtml(fusion(p))).join('')
-                                     : cuerpoHtml(texto))+'</div></details>';
-                        });
-                    }
+                    const malas = ops.filter(o => (o.letter || '').toUpperCase() !== letraOk);
+                    const estructuradas = malas.length > 0 && malas.every(o => typeof o.justification === 'string' && o.justification.trim());
+                    const filas = estructuradas
+                        ? malas.map(o => '(opción '+(o.letter || '').toUpperCase()+') '+o.justification.trim())
+                        : resto;
+                    const descartes = [];
+                    filas.forEach((t, i) => {
+                        const o = malas[i];
+                        const mParen = t.match(/\(\s*opci[oó]n\s+([A-F])\s*\)/i) || t.match(/\bla\s+opci[oó]n\s+([A-F])\b/i);
+                        const mAbre  = t.match(/^\*\*\s*([A-F])[.)]\s*([^*]+?)\s*\*\*/);
+                        let letra, nombre, texto = t;
+                        if (mParen) {
+                            letra = mParen[1].toUpperCase();
+                            const op = ops.find(x => (x.letter || '').toUpperCase() === letra);
+                            nombre = op ? (op.text || '') : '';
+                            texto = t.replace(mParen[0], '').replace(/[ \t]{2,}/g, ' ')
+                                     .replace(/[ \t]+([,.;:])/g, '$1').replace(/[ \t]+\n/g, '\n').trim();
+                        } else if (mAbre) {
+                            letra = mAbre[1]; nombre = mAbre[2];
+                            texto = t.replace(mAbre[0], '').replace(/^[\s.:—–-]+/, '');
+                        } else {
+                            letra  = o ? (o.letter || '').toUpperCase() : '';
+                            nombre = o ? (o.text || '') : '';
+                        }
+                        const cuerpo = estructuradas
+                            ? texto.split(/\n\s*\n/).filter(p => p.trim()).map(p => cuerpoHtml(fusion(p))).join('')
+                            : cuerpoHtml(texto);
+                        descartes.push({ letra, nombre, cuerpo, orden: i });
+                    });
+                    descartes.sort((a, b) => (a.letra || '~').localeCompare(b.letra || '~') || a.orden - b.orden);
+                    descartes.forEach(x => {
+                        html += '<div class="op"><button class="op-cab" aria-expanded="false">'
+                             +    '<span class="letra-op">'+esc(x.letra)+'</span>'
+                             +    '<span class="nombre">'+esc(x.nombre)+'</span>'+FLECHA
+                             +  '</button><div class="cuerpo" data-glosario-bloque="'+esc(x.letra)+'">'+x.cuerpo+'</div></div>';
+                    });
                 }
-            }
-
-            // ── TIP SECTION (full-bleed) ──
-            if (d.tip) {
-                html += '<div class="tip-section">';
-                html += '<div class="tip-accent-bar"></div>';
-                html += '<div class="tip-inner">';
-                html += '<div class="tip-header">';
-                html += '<div class="tip-icon">💡</div>';
-                html += '<span class="tip-label">Tip <span class="tip-label-accent">ACAMÉDICO</span></span>';
                 html += '</div>';
-                html += '<div class="tip-text" data-glosario-bloque="tip">'+mdBold(esc(d.tip))+'</div>';
-                html += '</div></div>';
             }
 
-            // ── IMAGES ACCORDION ──
+            // ── TIP ACAMÉDICO, con el bombillo de la web ──
+            if (d.tip) {
+                html += '<section class="tip" aria-label="Tip Acamédico"><div class="tip-cab">'+BULBO+'Tip <span>Acamédico</span></div>';
+                html += '<div class="tip-texto" data-glosario-bloque="tip">'+mdBold(esc(d.tip))+'</div></section>';
+            }
+
+            // ── RECURSO ADICIONAL (imágenes) ──
             const caseImages = (Array.isArray(d.images) ? d.images : []).filter(url => !vignetteImages.some(a => a.url === url));
             if (caseImages.length) {
-                html += '<div class="img-accordion open" id="imgAccordion">';
-                html += '<button class="img-toggle" id="imgToggle">';
-                html += '<div class="img-toggle-left">';
-                html += '<div class="img-toggle-icon"><svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg></div>';
-                html += '<span class="img-toggle-text">Recurso Adicional</span>';
-                html += '<span class="img-toggle-count">'+caseImages.length+'</span>';
-                html += '</div>';
-                html += '<svg class="img-chevron" viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>';
-                html += '</button>';
+                html += '<section class="img-accordion open" id="imgAccordion">';
+                html += '<button class="img-toggle" id="imgToggle" aria-expanded="true">Recurso adicional <span class="n">'+caseImages.length+'</span>'+FLECHA+'</button>';
                 html += '<div class="img-content">';
-                caseImages.forEach((url,i) => {
-                    if(url && typeof url === 'string')
+                caseImages.forEach((url, i) => {
+                    if (url && typeof url === 'string')
                         html += '<img src="'+esc(url)+'" alt="Recurso '+(i+1)+'" loading="lazy" data-full="'+esc(url)+'">';
                 });
-                html += '</div></div>';
+                html += '</div></section>';
             }
-
-            // ── BIBLIOGRAPHY ACCORDION ──
-            const bibRefs = parseBibliography(d.bibliography);
-            if (bibRefs.length > 0) {
-                html += '<div class="bib-section" id="bibSection">';
-                html += '<button class="bib-toggle" id="bibToggle">';
-                html += '<div class="bib-toggle-left">';
-                html += '<div class="bib-toggle-num">'+bibRefs.length+'</div>';
-                html += '<span class="bib-toggle-text">Referencias bibliográficas</span>';
-                html += '</div>';
-                html += '<svg class="bib-chevron" viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>';
-                html += '</button>';
-                html += '<div class="bib-content"><div class="bib-list">';
-                bibRefs.forEach((r,i) => {
-                    html += '<div class="bib-item">';
-                    html += '<span class="bib-num">'+(i+1)+'.</span>';
-                    html += '<span class="bib-ref">'+esc(stripBibPrefix(r))+'</span>';
-                    html += '</div>';
-                });
-                html += '</div></div></div>';
-            }
+            html += '</main>';
 
             // ── FOOTER ──
             html += '<div class="footer">';
             // Motivational phrase
             html += '<div class="motivation">';
-            html += '<span class="motivation-icon">✨</span>';
             html += '<span class="motivation-text">"'+esc(phrase.text)+'" — '+esc(phrase.author)+'</span>';
             html += '</div>';
             // Logo
@@ -1659,19 +933,6 @@
             html += '<div class="footer-copy">&copy; '+new Date().getFullYear()+' ACAMEDICS. Todos los derechos reservados.</div>';
             html += '</div>';
 
-            // ── ACCIONES FLOTANTES ──
-            // Un solo boton: arriba despliega Aa y el tema; al bajar se vuelve flecha.
-            html += '<div class="fab" id="fab">'
-                 +   '<button class="fab-op" style="--i:2" id="fabLetra" aria-label="Tamano de letra">Aa</button>'
-                 +   '<button class="fab-op" style="--i:1" id="fabTema" aria-label="Modo dia o noche">'
-                 +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
-                 +   '</button>'
-                 +   '<button class="fab-mas" id="fabMas" aria-label="Acciones" aria-expanded="false">'
-                 +     '<svg class="cara cara-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>'
-                 +     '<svg class="cara cara-sube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>'
-                 +   '</button>'
-                 + '</div>';
-
             // ── LIGHTBOX ──
             html += '<div class="lightbox" id="lightbox">'
                  +    '<div class="lb-bar">'
@@ -1689,54 +950,12 @@
             contentDiv.innerHTML = html;
 
             // ── Event listeners ──
-            // Bibliography accordion
-            const bt = document.getElementById('bibToggle');
-            if (bt) bt.addEventListener('click', () => { haptic('light'); document.getElementById('bibSection').classList.toggle('open'); });
-
-            // Images accordion
+            // Recurso adicional
             const it = document.getElementById('imgToggle');
-            if (it) it.addEventListener('click', () => { haptic('light'); document.getElementById('imgAccordion').classList.toggle('open'); });
-
-            // ── Acciones flotantes: un boton con dos funciones ──
-            const fab = document.getElementById('fab');
-            const btnMas = document.getElementById('fabMas');
-            let abajo = false;
-            btnMas.addEventListener('click', e => {
-                e.stopPropagation(); haptic('light');
-                if (abajo && !fab.classList.contains('abierto')) {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    return;
-                }
-                const abierto = fab.classList.toggle('abierto');
-                btnMas.setAttribute('aria-expanded', abierto);
-            });
-            document.addEventListener('click', e => {
-                if (!fab.contains(e.target)) fab.classList.remove('abierto');
-            });
-            // Umbrales distintos para ir y volver: la flecha se queda mientras subis
-            // y solo vuelve a ser + al llegar arriba del todo.
-            window.addEventListener('scroll', () => {
-                if (!abajo && window.scrollY > 420) abajo = true;
-                else if (abajo && window.scrollY < 40) abajo = false;
-                fab.classList.toggle('abajo', abajo);
-                if (abajo) fab.classList.remove('abierto');
-                btnMas.setAttribute('aria-label', abajo ? 'Volver arriba' : 'Acciones');
-            }, { passive: true });
-
-            document.getElementById('fabTema').addEventListener('click', () => {
+            if (it) it.addEventListener('click', () => {
                 haptic('light');
-                const btn = document.getElementById('themeToggle');
-                if (btn) btn.click();
-            });
-            const pasosLetra = [15, 17, 19];
-            let pasoLetra = 0;
-            const btnLetra = document.getElementById('fabLetra');
-            btnLetra.addEventListener('click', () => {
-                haptic('light');
-                pasoLetra = (pasoLetra + 1) % pasosLetra.length;
-                document.documentElement.style.setProperty('--font-size-base', pasosLetra[pasoLetra] + 'px');
-                document.documentElement.style.setProperty('--base', pasosLetra[pasoLetra] + 'px');
-                btnLetra.classList.toggle('activo', pasoLetra > 0);
+                const abierto = document.getElementById('imgAccordion').classList.toggle('open');
+                it.setAttribute('aria-expanded', abierto);
             });
 
             // ── Foto de quien lee. Telegram solo la entrega si el usuario la tiene
@@ -1758,10 +977,14 @@
                 }
             }
 
-            // ── Cada opcion y la bibliografia dan un golpe de seleccion ──
-            document.querySelectorAll('details.opc > summary').forEach(el => {
-                el.addEventListener('click', () => {
-                    if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+            // ── Opciones: acordeón tipo Gmail, una sola fila abierta a la vez ──
+            const poner = (op, abrir) => { op.classList.toggle('abierta', abrir); op.firstElementChild.setAttribute('aria-expanded', abrir); };
+            document.querySelectorAll('.op > .op-cab').forEach(b => {
+                b.addEventListener('click', () => {
+                    if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); else haptic('light');
+                    const op = b.parentElement, abrir = !op.classList.contains('abierta');
+                    document.querySelectorAll('.op.abierta').forEach(o => { if (o !== op) poner(o, false); });
+                    poner(op, abrir);
                 });
             });
 
@@ -1921,17 +1144,15 @@
             const tgLink = document.getElementById('tgScrollTop');
             if (tgLink) tgLink.addEventListener('click', e => { e.preventDefault(); haptic('light'); window.scrollTo({top: 0, behavior: 'smooth'}); });
 
-            // Font size cycle: [-2, 0, 2, 4]
-            const sizes = [-2, 0, 2, 4];
-            let sizeIdx = 1; // start at 0 offset (15px)
+            // Tamaño de letra: 17 → 18 → 19 → 16
+            const tamanos = [17, 18, 19, 16];
+            let tamano = 0;
             const fc = document.getElementById('fontCycle');
             if (fc) fc.addEventListener('click', e => {
-                e.stopPropagation();
-                haptic('medium');
-                sizeIdx = (sizeIdx + 1) % sizes.length;
-                const newSize = 15 + sizes[sizeIdx];
-                document.documentElement.style.setProperty('--font-size-base', newSize + 'px');
-                fc.classList.toggle('active', sizeIdx !== 1);
+                e.stopPropagation(); haptic('medium');
+                tamano = (tamano + 1) % tamanos.length;
+                document.documentElement.style.setProperty('--base', tamanos[tamano] + 'px');
+                fc.classList.toggle('active', tamano !== 0);
             });
 
             // Theme toggle: simple sun/moon flip
@@ -1945,18 +1166,8 @@
             });
         }
 
-        // Scroll to top button
-        const scrollBtn = document.getElementById('scrollTop');
-        window.addEventListener('scroll', () => {
-            scrollBtn.classList.toggle('visible', window.scrollY > 400);
-        }, { passive: true });
-        scrollBtn.addEventListener('click', () => {
-            haptic('light');
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        });
-
         function showError(m) {
-            contentDiv.innerHTML = '<div class="error-container"><div class="error-icon">⚠️</div><div class="error-text">'+m+'</div><button class="retry-btn" onclick="location.reload()">Reintentar</button></div>';
+            contentDiv.innerHTML = '<div class="error-container"><div class="error-text">'+m+'</div><button class="retry-btn" onclick="location.reload()">Reintentar</button></div>';
         }
 
         loadCase();
