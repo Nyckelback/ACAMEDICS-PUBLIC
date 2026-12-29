@@ -554,12 +554,30 @@
                     formas.set(m.forma.toLocaleLowerCase('es'), { ...m, exacta: compacto && sensible });
                 }
                 if (!formas.size) return [];
-                const re = new RegExp([...formas.keys()].sort((a,b) => b.length-a.length).map(escapar).join('|'), 'giu');
+                // Tras el nombre completo se marca también la primera vez que sale su sigla sola: «la FA» después de
+                // «fibrilación auricular (FA)» (JP, 28-dic-2026). La sigla es la que trae el título entre paréntesis.
+                const siglas = new Map(), dobles = new Set();
+                for (const m of marcas || []) {
+                    const s = /\(([\p{L}\p{N}/.\-]{2,12})\)$/u.exec(terminos[m?.id]?.termino || '')?.[1];
+                    if (!s || formas.has(s.toLocaleLowerCase('es'))) continue;
+                    if (siglas.has(s) && siglas.get(s) !== m.id) dobles.add(s);
+                    siglas.set(s, m.id);
+                }
+                // Dos términos del mismo bloque con la misma sigla: no se sabe cuál es, así que no se marca.
+                for (const s of dobles) siglas.delete(s);
+                const re = new RegExp([...formas.keys(), ...siglas.keys()].sort((a,b) => b.length-a.length).map(escapar).join('|'), 'giu');
                 const usados = new Set(), resultado = [];
                 for (const m of texto.matchAll(re)) {
                     const ini = m.index, fin = ini + m[0].length;
                     if ((ini && letra.test(texto[ini-1])) || (fin < texto.length && letra.test(texto[fin]))) continue;
                     const f = formas.get(m[0].toLocaleLowerCase('es'));
+                    if (!f) {
+                        // «(FA)» va pegada al nombre ya marcado y «RT-PCR» es otra cosa: se espera a la sigla suelta.
+                        const id = siglas.get(m[0]), pegada = /[(\-/]/.test(texto[ini-1] || '') || /[)\-/]/.test(texto[fin] || '');
+                        if (!id || pegada || !usados.has(id)) continue;
+                        siglas.delete(m[0]); resultado.push({ini, fin, id});
+                        continue;
+                    }
                     if (usados.has(f.id) || (f.exacta && f.forma !== m[0])) continue;
                     usados.add(f.id); resultado.push({ini, fin, id: f.id});
                 }
@@ -780,7 +798,8 @@
             html += '<main class="hoja">';
 
             // ── ENCABEZADO: especialidad y tema, en oración (las etiquetas llegan en mayúsculas) ──
-            const tags = Array.isArray(d.tags) ? d.tags.map(t => String(t || '').trim()).filter(Boolean) : [];
+            // Las etiquetas de control («orden::…», «formato::…») no son temas: la web tampoco las muestra.
+            const tags = Array.isArray(d.tags) ? d.tags.map(t => String(t || '').trim()).filter(t => t && !t.includes('::')) : [];
             if (tags.length) {
                 html += '<div class="cabeza"><h1>'+esc(enOracion(tags[0]))+'</h1>';
                 if (tags.length > 1) html += '<p class="sub">'+esc(tags.slice(1, 4).map(enOracion).join(' · '))+'</p>';
